@@ -87,13 +87,15 @@ ul{margin:10px 0 0;padding-left:1.2em}li{margin:6px 0}
 .story{height:330vh;margin-top:40px}.stage{position:sticky;top:var(--top,0px);max-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:18px;overflow:clip}
 .caps{position:relative;min-height:112px}.caps>div{position:absolute;inset:0;opacity:0;transform:translateY(26px);transition:opacity .35s,transform .35s}.caps>.on{opacity:1;transform:none}.caps p{margin-top:12px;font-size:18px;max-width:34em}
 .story svg.road{width:100%;height:auto;max-height:58svh;overflow:visible}
-.mask{overflow:clip;padding:8px 0;-webkit-mask:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000);mask:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000)}.parade{height:410vh;margin-top:110px}.track{display:flex;gap:28px;width:max-content;will-change:transform;padding:0 calc(50vw - 260px) 0 0}.pc{width:min(400px,74vw);text-align:center}.pc svg{width:100%;height:auto;max-height:52svh}.pc h3{font-size:26px;font-weight:900;margin-top:4px}
+.mask{overflow:clip;padding:8px 0;-webkit-mask:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000);mask:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000)}.parade{height:410vh;margin-top:110px}.track{display:flex;gap:28px;width:max-content;will-change:transform;padding:0 calc(50vw - 260px) 0 0}.pc{width:min(400px,74vw);text-align:center}.pc svg{width:100%;height:auto;max-height:52svh}.pc h3{font-size:26px;font-weight:900;margin-top:4px}.pd{display:none}
 .end{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;padding:110px 0 40px}.end>svg{width:100%;max-width:380px;height:auto;margin:auto}.steps{display:grid;gap:18px;margin:26px 0 32px}.steps div{display:grid;grid-template-columns:92px 1fr;align-items:center}.steps strong{font-size:48px;font-weight:800;line-height:1;color:var(--blue)}
 #veil{position:fixed;inset:0;z-index:9;background:#f3f3f3;display:grid;place-content:center;justify-items:center;gap:10px;font-weight:700;font-size:20px}#veil svg{width:300px;height:300px}
 .conf{position:fixed;inset:0;pointer-events:none;z-index:8;overflow:hidden}.conf i{position:absolute;left:50%;top:38%;width:var(--s);height:calc(var(--s)*.87);background:var(--c);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);opacity:0}
 @media(max-width:860px){.end{grid-template-columns:minmax(0,1fr);padding-top:72px;gap:28px}.parade{margin-top:72px}.story{margin-top:64px}.end>svg{max-width:220px;order:-1}.home{min-height:0}}
-@media(max-width:700px){#slide:has(#dots){padding-left:24px;padding-right:38px}#dots{left:auto;right:0}#dots button{width:24px;height:30px;justify-items:end;padding-right:6px}#dots i{width:8px;height:8px}#dots button.on i{height:22px}#dots span{display:none}#app{margin:0 auto}.caps{min-height:136px}.caps p{font-size:16px}.track{padding-right:12vw}}
-@media(prefers-reduced-motion:reduce){.story,.parade{height:auto;margin:60px 0}.stage{position:static;height:auto}.caps{display:grid;gap:24px}.caps>div{position:static;opacity:1;transform:none}.track{width:auto;flex-wrap:wrap;justify-content:center;padding:0;transform:none!important}.pc{width:min(240px,42%);transform:none!important}}
+@media(max-width:700px){#slide:has(#dots){padding-left:24px;padding-right:38px}#dots{left:auto;right:0}#dots button{width:24px;height:30px;justify-items:end;padding-right:6px}#dots i{width:8px;height:8px}#dots button.on i{height:22px}#dots span{display:none}#app{margin:0 auto}.caps{min-height:166px}.caps h2,.parade h2{font-size:33px;word-break:keep-all}.story svg.road{max-height:none}.parade .stage{gap:22px}.mask{-webkit-mask:linear-gradient(90deg,#0000,#000 5%,#000 95%,#0000);mask:linear-gradient(90deg,#0000,#000 5%,#000 95%,#0000)}.pc{width:calc(100vw - 80px)}.pc svg{max-height:42svh}.pc h3{font-size:34px;margin-top:14px}.ps{font-size:18px;font-weight:700;margin-top:6px}.pd{display:block;margin-top:14px;text-align:left;text-wrap:pretty}.caps p{font-size:17px}.track{padding-right:12vw}}
+@media(max-width:700px) and (max-height:700px){.parade .stage{gap:10px}.pc h3{margin-top:4px}}
+@media(max-width:700px) and (max-height:620px){.pd{display:none}.caps{min-height:140px}.caps h2,.parade h2{font-size:27px}}
+@media(prefers-reduced-motion:reduce){.pd{display:none}.story,.parade{height:auto;margin:60px 0}.stage{position:static;height:auto}.caps{display:grid;gap:24px}.caps>div{position:static;opacity:1;transform:none}.track{width:auto;flex-wrap:wrap;justify-content:center;padding:0;transform:none!important}.pc{width:min(240px,42%);transform:none!important}}
 @media(prefers-reduced-motion:no-preference){
 .mb,.me,.mp{transform-box:fill-box}.mb{transform-origin:50% 100%;animation:bob 2.6s ease-in-out var(--d) infinite}.me{transform-origin:50% 50%;animation:blink 4.6s linear var(--d) infinite}.mp{transform-origin:0 100%;animation:prop 2.6s ease-in-out var(--d) infinite}
 .kBQI{animation:surf 2.4s ease-in-out var(--d) infinite;transform-box:fill-box;transform-origin:50% 100%}.kSQR .mp{transform-origin:50% 50%;animation-name:punch}
@@ -424,13 +426,24 @@ function show(html, tab, keep) {
   save();
   if (!keep) { scrollTo(0, 0); const h = app.querySelector('h1,h2'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
 }
+const small = () => innerWidth <= 700;
+// 手機版走勢圖：直式，高度依螢幕計算；ox 把座標換回電腦版的橫軸，讓文字切換時機一致
+function roadTall() {
+  const px = clamp(innerHeight - 300, 230, 520), H = Math.round(px / (innerWidth - 62) * 360), X = x => +(10 + (x - 20) / 960 * 305).toFixed(1), Y = y => +(92 + (y - 70) / 315 * (H - 150)).toFixed(1);
+  const d = ROAD.replace(/(\d+) (\d+)/g, (_, x, y) => `${X(+x)} ${Y(+y)}`), base = H - 30;
+  const tag = (id, x, y, fill, c1, c2, a, b, line) => `<g id="${id}" opacity="0"><rect x="${x}" y="${y}" width="126" height="66" rx="11" fill="${fill}" stroke="${line}" stroke-width="3"/><text x="${x + 14}" y="${y + 26}" font-size="14" font-weight="700" fill="${c1}">${a}</text><text x="${x + 14}" y="${y + 52}" font-size="21" font-weight="800" fill="${c2}">${b}</text></g>`;
+  return `<svg class="road" data-m="1" viewBox="0 0 360 ${H}" style="height:${px}px" aria-hidden="true"><defs>${IRIDEF('rd')}<linearGradient id="ra" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a44ee" stop-opacity=".26"/><stop offset="1" stop-color="#1a44ee" stop-opacity=".02"/></linearGradient><clipPath id="rc"><rect id="rcr" x="0" y="0" width="0" height="${H}"/></clipPath></defs>
+${[0, 1, 2, 3].map(i => `<path d="M0 ${92 + i * (base - 92) / 4}H360" stroke="#dcdde3" stroke-width="1.5" stroke-dasharray="4 6"/>`).join('')}<path d="M0 ${base}H360" stroke="#c9cad2" stroke-width="2"/>${[1, 4, 7, 10].map((m, i) => `<text x="${14 + i * 84}" y="${H - 8}" font-size="14" fill="#5a5d63">${m} 月</text>`).join('')}
+<path d="${d}V${base}H${X(20)}Z" fill="url(#ra)" clip-path="url(#rc)"/><path d="${d}" fill="none" stroke="#d3d7e3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path id="rp" d="${d}" fill="none" stroke="#1a44ee" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+${tag('rb1', 138, 52, INK, '#fff', '#ffb3dc', '突發帳單', '－47,700', 'url(#rd)')}${Y(310) + 10 > base - 76 ? '' : tag('rb2', 226, Math.round(base - 76), '#fff', '#7a5200', '#b46a00', '年終獎金', '＋23,000', '#ffb52e')}<g id="rg">${at(mascot('G'), 0, -46, 104)}</g></svg>`;
+}
 const CALM = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const ROAD = 'M20 300L130 240L220 265L330 120L410 150L520 350L610 385L700 290L780 310L980 70';
 const STORY = [['股市上漲時，人人都<b>很有把握</b>', '朋友在賺、新聞在漲。這時候你會跟著買，還是先等等？'], ['跌下來，才知道<b>自己是誰</b>', '嘴上說長期投資，帳面少了兩成時，手指卻停在賣出鍵上。'], ['偏偏這時候，<b>帳單也來了</b>', '冷氣壞掉、公司停薪。現金不夠，再好的股票也得賣。'], ['所以，<b>你會怎麼做</b>', '說的和做的都算數。小六會幫你找出真正的投資個性。']];
 const DOTS = ['開頭', '股市起伏', '突發帳單', '8 種角色', '開始測驗'];
 let onScroll = null;
 addEventListener('scroll', () => onScroll && requestAnimationFrame(() => onScroll?.()), { passive: true });
-addEventListener('resize', () => onScroll?.());
+addEventListener('resize', () => { if (where === '首頁' && $('.road') && !!$('.road').dataset.m !== small()) home(); onScroll?.(); });
 function homeScroll() {
   const st = $('.story'), pa = $('.parade'), rp = $('#rp'), rg = $('#rg'), tr = $('.track'), caps = [...app.querySelectorAll('.caps>div')], pcs = [...app.querySelectorAll('.pc')], len = rp.getTotalLength();
   // 進度點：每個點對應一個捲動位置
@@ -443,7 +456,8 @@ function homeScroll() {
   $('#gal').onclick = () => bs[3].click();
   $('.hive').onclick = e => { const a = e.target.closest('a'); if (a) goto(Math.max(0, Object.keys(TYPES).indexOf(a.dataset.k))); };
   onScroll = mark; mark();
-  if (CALM) { rg.setAttribute('transform', 'translate(975 72)'); $('#rb1').setAttribute('opacity', 1); return; }
+  const M = !!$('.road').dataset.m, ox = x => M ? (x - 10) / 305 * 960 + 20 : x;
+  if (CALM) { const e = rp.getPointAtLength(len); rg.setAttribute('transform', `translate(${e.x} ${e.y})`); ['#rb1', '#rb2'].forEach(q => $(q)?.setAttribute('opacity', 1)); $('#rcr')?.setAttribute('width', 360); return; }
   rp.style.strokeDasharray = len;
   const prog = el => { const t = off(el); stg(el).style.setProperty('--top', t + 'px'); return clamp((t - el.getBoundingClientRect().top) / run(el), 0, 1); };
   (onScroll = () => {
@@ -451,8 +465,9 @@ function homeScroll() {
     const p = prog(st), L = clamp(p * 1.08, 0.01, 1) * len, a = rp.getPointAtLength(L), z = rp.getPointAtLength(Math.max(0, L - 12));
     rp.style.strokeDashoffset = len - L;
     rg.setAttribute('transform', `translate(${a.x.toFixed(1)} ${a.y.toFixed(1)}) rotate(${clamp((a.y - z.y) * 1.4, -16, 16).toFixed(1)})`);
-    const n = a.x < 345 ? 0 : a.x < 560 ? 1 : a.x < 800 ? 2 : 3; caps.forEach((c, i) => c.classList.toggle('on', i === n));
-    $('#rb1').setAttribute('opacity', clamp((a.x - 555) / 40, 0, 1)); $('#rb1').setAttribute('transform', `translate(0 ${(-60 * (1 - clamp((a.x - 555) / 60, 0, 1))).toFixed(0)})`);
+    const u = ox(a.x), n = u < 345 ? 0 : u < 560 ? 1 : u < 800 ? 2 : 3; caps.forEach((c, i) => c.classList.toggle('on', i === n));
+    const drop = (q, from, dy) => { const e = $(q); if (!e) return; e.setAttribute('opacity', clamp((u - from) / 40, 0, 1)); e.setAttribute('transform', `translate(0 ${(dy * (1 - clamp((u - from) / 60, 0, 1))).toFixed(0)})`); };
+    drop('#rb1', 555, -60); drop('#rb2', 800, 50); $('#rcr')?.setAttribute('width', a.x.toFixed(1));
     const q = prog(pa), box = tr.parentElement.clientWidth, c0 = pcs[0], w = c0.offsetWidth, x0 = (box - w) / 2, gap = pcs[1].offsetLeft - c0.offsetLeft, x = x0 - q * gap * 7;
     tr.style.transform = `translateX(${x.toFixed(1)}px)`;
     pcs.forEach((c, i) => { const d = clamp((x + i * gap - x0) / gap, -1.5, 1.5); c.style.transform = `scale(${(1 - Math.abs(d) * .22).toFixed(3)}) rotate(${(d * 5).toFixed(1)}deg)`; c.style.opacity = (1 - Math.abs(d) * .35).toFixed(2); });
@@ -466,8 +481,8 @@ function home() {
 <div class="row"><button class="btn" id="go">開始測驗</button><button class="btn alt" id="gal">看 8 種角色</button></div><p class="small mut" style="margin:18px 0 0">約 5 分鐘，不需要投資經驗，也不會問個資。<br>這是課堂作品，結果僅供學習和娛樂，不是投資建議。</p><span class="hint"><svg viewBox="0 0 22 26" fill="none" stroke="#1a44ee" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3V22M3 14L11 22L19 14"/></svg>往下滑，跟小六走一趟</span></div>
 <svg class="hive" viewBox="-420 -290 840 580" role="img" aria-label="八種投資角色圍繞著帶領者小六"><defs>${IRIDEF('hi')}</defs>${Object.keys(TYPES).map((k, i) => cell(k, pos[i])).join('')}${cell('G', [0, 0])}</svg></div>
 <section class="story"><div class="stage"><div class="caps">${STORY.map(([a, b], i) => `<div class="${i ? '' : 'on'}"><h2>${a}</h2><p>${b}</p></div>`).join('')}</div>
-<svg class="road" viewBox="0 0 1000 430" aria-hidden="true"><defs>${IRIDEF('rd')}</defs><path d="M0 400H1000" stroke="#d5d5da" stroke-width="2"/><path d="${ROAD}" fill="none" stroke="#dcdfe8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path id="rp" d="${ROAD}" fill="none" stroke="#1a44ee" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><g id="rb1" opacity="0"><rect x="600" y="60" width="190" height="104" rx="12" fill="${INK}" stroke="url(#rd)" stroke-width="5"/><text x="622" y="102" font-size="22" font-weight="700" fill="#fff">突發帳單</text><text x="622" y="140" font-size="28" font-weight="800" fill="#ffb3dc">－47,700</text></g><g id="rg">${at(mascot('G'), 0, -62, 140)}</g></svg></div></section>
-<section class="parade"><div class="stage"><h2>哪一個角色<b>最像你</b></h2><div class="mask"><div class="track">${Object.entries(TYPES).map(([k, T], i) => `<div class="pc"><svg viewBox="-260 -235 520 470"><defs>${IRIDEF('p' + i)}</defs><polygon points="${hexPts(0, 0, 252)}" fill="#fff" stroke="url(#p${i})" stroke-width="5" stroke-linejoin="round"/>${at(mascot(k), 0, 0, 380)}</svg><h3>${T.n}</h3><p class="mut">${T.t.join('、')}</p><p>${T.s}</p></div>`).join('')}</div></div></div></section>
+${small() ? roadTall() : `<svg class="road" viewBox="0 0 1000 430" aria-hidden="true"><defs>${IRIDEF('rd')}</defs><path d="M0 400H1000" stroke="#d5d5da" stroke-width="2"/><path d="${ROAD}" fill="none" stroke="#dcdfe8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path id="rp" d="${ROAD}" fill="none" stroke="#1a44ee" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><g id="rb1" opacity="0"><rect x="600" y="60" width="190" height="104" rx="12" fill="${INK}" stroke="url(#rd)" stroke-width="5"/><text x="622" y="102" font-size="22" font-weight="700" fill="#fff">突發帳單</text><text x="622" y="140" font-size="28" font-weight="800" fill="#ffb3dc">－47,700</text></g><g id="rg">${at(mascot('G'), 0, -62, 140)}</g></svg>`}</div></section>
+<section class="parade"><div class="stage"><h2>哪一個角色<b>最像你</b></h2><div class="mask"><div class="track">${Object.entries(TYPES).map(([k, T], i) => `<div class="pc"><svg viewBox="-260 -235 520 470"><defs>${IRIDEF('p' + i)}</defs><polygon points="${hexPts(0, 0, 252)}" fill="#fff" stroke="url(#p${i})" stroke-width="5" stroke-linejoin="round"/>${at(mascot(k), 0, 0, 380)}</svg><h3>${T.n}</h3><p class="mut">${T.t.join('、')}</p><p class="ps">${T.s}</p><p class="pd">${T.d}</p></div>`).join('')}</div></div></div></section>
 <section class="end">${mascot('G')}<div><h2>準備好<b>認識自己</b>了嗎</h2><div class="steps"><div><strong>9</strong><span>個生活情境，說說你會怎麼選</span></div><div><strong>12</strong><span>個月的行情和帳單，看你實際怎麼做</span></div><div><strong>1</strong><span>張專屬限動卡，帶走你的投資角色</span></div><div><strong>AI</strong><span>家教提示詞，用你的紀錄繼續學投資</span></div></div><button class="btn" id="go2">開始測驗</button></div></section>
 <p class="note"><strong>使用前請先了解</strong><br>本網站是課堂作品，行情和帳單都是虛構的。題目參考公開風險問卷的題型自行編寫，沒有經過正式驗證，不能代替金融機構的風險評估。結果和組合示例僅供學習和娛樂，不是投資建議，也不保證任何報酬。實際投資可能虧損，請依自己的狀況判斷，需要時諮詢合格的專業人員。</p>`, '首頁');
   homeScroll();

@@ -9,15 +9,15 @@
 :root{color-scheme:light;--blue:#1a44ee;--ink:#222;--mut:#5a5d63;--line:#dcdcdf;--up:#d92d3f;--down:#0f8a56;
 --iri:linear-gradient(120deg,#8ff3ea,#b9a8ff 28%,#ffb3dc 52%,#ffd59a 76%,#a5f2c4)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:#d6d6d8;color:var(--ink);font:16px/1.65 Montserrat,"Noto Sans TC","Microsoft JhengHei",sans-serif;padding:14px;overflow-x:clip}
+body{margin:0;background:#f3f3f3;color:var(--ink);font:16px/1.65 Montserrat,"Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
 h1,h2,h3,p{margin:0}h1,h2{font-weight:900;line-height:1.15;letter-spacing:-.01em;text-wrap:balance}h1:focus,h2:focus{outline:0}
 h1 b,h2 b{color:var(--blue);font-weight:inherit}h1{font-size:clamp(38px,5.2vw,62px)}h2{font-size:clamp(26px,3vw,36px)}h3{font-size:18px;font-weight:700}
 svg{display:block}button,input{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-#slide{position:relative;min-height:calc(100svh - 28px);border:3px solid transparent;border-radius:14px;background:linear-gradient(#f3f3f3,#f3f3f3) padding-box,var(--iri) border-box;padding:clamp(24px,4.5vw,60px) clamp(20px,5vw,72px) 76px 112px;display:grid}
+#slide{position:relative;min-height:100svh;padding:clamp(24px,4.5vw,60px) clamp(20px,5vw,72px) 76px 112px;display:grid}
 #brand{position:absolute;left:34px;top:34px;writing-mode:vertical-rl;font-weight:700;font-size:14px;letter-spacing:.06em;background:none;border:0;padding:8px 4px}
 #bars{position:absolute;left:34px;top:50%;width:34px;height:10px;border-top:3px solid var(--ink)}#bars:after{content:"";display:block;width:20px;border-top:3px solid var(--ink);margin-top:5px}
-#tab{position:absolute;left:0;bottom:0;background:#fff;min-width:96px;padding:14px 16px;text-align:center;font-size:13px;font-weight:600;border-radius:0 0 0 10px}
+#tab{position:absolute;left:0;bottom:0;background:#fff;min-width:96px;padding:14px 16px;text-align:center;font-size:13px;font-weight:600}
 #app{width:100%;max-width:1160px;margin:auto}
 .btn{min-height:52px;padding:12px 30px;border-radius:8px;border:2px solid transparent;font-weight:700;background:linear-gradient(var(--blue),var(--blue)) padding-box,var(--iri) border-box;color:#fff;box-shadow:0 10px 24px #1a44ee33;transition:transform .15s}
 .btn:hover{transform:translateY(-2px)}.btn.alt{background:linear-gradient(#fff,#fff) padding-box,var(--iri) border-box;color:var(--ink);box-shadow:none}
@@ -61,11 +61,14 @@ ul{margin:10px 0 0;padding-left:1.2em}li{margin:6px 0}
 .note{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
 @media(max-width:860px){.home,.quiz,.sim,.hero,.two,.pals,.share{grid-template-columns:minmax(0,1fr)}.share img{max-width:320px;margin:auto}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}
 .quiz{gap:22px;align-content:start}.guide{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:center}.guide svg{order:-1;width:84px}.hero>svg{max-height:380px}}
-@media(max-width:700px){body{padding:8px}#slide{padding:64px 18px 76px;min-height:calc(100svh - 16px)}#brand{writing-mode:initial;left:16px;top:12px}#bars{left:auto;right:18px;top:26px}
+@media(max-width:700px){#slide{padding:64px 26px 76px}#brand{writing-mode:initial;left:16px;top:12px}#bars{left:auto;right:18px;top:26px}
 .panel{padding:14px}#chart{height:200px}.net{font-size:28px;margin-bottom:8px}.wf div{grid-template-columns:minmax(0,1fr) auto}.wf u{grid-column:1/3;grid-row:2;height:18px}.al div{grid-template-columns:minmax(0,1fr) 3em}.al u{grid-column:1/3;grid-row:2}.al small{grid-column:1/3;margin-top:-8px}.acts{gap:8px;position:sticky;bottom:8px;z-index:1}.talk{grid-template-columns:56px minmax(0,1fr)}.talk svg{width:56px;height:56px}.pal{grid-template-columns:96px minmax(0,1fr)}.pal svg{width:96px}}
 
+#dots{position:fixed;z-index:5;left:34px;top:50%;transform:translateY(-50%);display:grid}#dots button{position:relative;width:44px;height:34px;padding:0;border:0;background:none;display:grid;place-items:center}
+#dots i{width:10px;height:10px;border-radius:5px;background:#bfc1c9;transition:height .25s,background .25s}#dots button:hover i{background:var(--ink)}#dots button.on i,#dots button.on:hover i{height:28px;background:var(--blue)}
+#dots span{position:absolute;left:42px;white-space:nowrap;font-size:13px;font-weight:700;background:var(--ink);color:#fff;border-radius:6px;padding:4px 10px;opacity:0;pointer-events:none;transition:opacity .15s}#dots button:hover span,#dots button:focus-visible span{opacity:1}body:has(#dots) #bars{display:none}
 .hint{display:inline-flex;gap:10px;align-items:center;margin-top:26px;font-weight:700;font-size:15px}.hint svg{width:22px}
-.home{min-height:calc(100svh - 170px)}
+.home{min-height:calc(100svh - 70px);padding-bottom:40px}.home p{text-wrap:pretty}
 .story{height:380vh;margin-top:40px}.stage{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;gap:18px;overflow:clip}
 .caps{position:relative;min-height:150px}.caps>div{position:absolute;inset:0;opacity:0;transform:translateY(26px);transition:opacity .35s,transform .35s}.caps>.on{opacity:1;transform:none}.caps p{margin-top:12px;font-size:18px;max-width:34em}
 .story svg.road{width:100%;height:auto;max-height:58svh;overflow:visible}
@@ -74,8 +77,8 @@ ul{margin:10px 0 0;padding-left:1.2em}li{margin:6px 0}
 #veil{position:fixed;inset:0;z-index:9;background:#f3f3f3;display:grid;place-content:center;justify-items:center;gap:10px;font-weight:700;font-size:20px}#veil svg{width:300px;height:300px}
 .conf{position:fixed;inset:0;pointer-events:none;z-index:8;overflow:hidden}.conf i{position:absolute;left:50%;top:38%;width:var(--s);height:calc(var(--s)*.87);background:var(--c);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);opacity:0}
 @media(max-width:860px){.end{grid-template-columns:minmax(0,1fr);padding-top:40px}.end>svg{max-width:220px;order:-1}.home{min-height:0}}
-@media(min-width:701px){#brand,#bars,#tab{position:fixed}#brand,#bars{left:48px}#brand{top:48px}#tab{left:17px;bottom:17px}}
-@media(max-width:700px){.caps{min-height:190px}.caps p{font-size:16px}.track{padding-right:12vw}}
+@media(min-width:701px){#brand,#bars,#tab{position:fixed}#brand,#bars{left:40px}#brand{top:40px}#tab{left:0;bottom:0}}
+@media(max-width:700px){#dots{left:auto;right:0}#dots button{width:24px;height:30px}#dots i{width:8px;height:8px}#dots button.on i{height:22px}#dots span{display:none}.caps{min-height:190px}.caps p{font-size:16px}.track{padding-right:12vw}}
 @media(prefers-reduced-motion:reduce){.story,.parade{height:auto;margin:60px 0}.stage{position:static;height:auto}.caps{display:grid;gap:24px}.caps>div{position:static;opacity:1;transform:none}.track{width:auto;flex-wrap:wrap;justify-content:center;padding:0;transform:none!important}.pc{width:min(240px,42%);transform:none!important}}
 @media(prefers-reduced-motion:no-preference){
 .mas g{transform-box:fill-box}.mb{transform-origin:50% 100%;animation:bob 2.6s ease-in-out var(--d) infinite}.me{transform-origin:50% 50%;animation:blink 4.6s linear var(--d) infinite}.mp{transform-origin:0 100%;animation:prop 2.6s ease-in-out var(--d) infinite}
@@ -320,15 +323,23 @@ function show(html, tab, keep) {
 const CALM = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const ROAD = 'M20 300L130 240L220 265L330 120L410 150L520 350L610 385L700 290L780 310L980 70';
 const STORY = [['股市上漲時，人人都<b>很有把握</b>', '朋友在賺、新聞在漲。這時候你會跟著買，還是先等等？'], ['跌下來，才知道<b>自己是誰</b>', '嘴上說長期投資，帳面少了兩成時，手指卻停在賣出鍵上。'], ['偏偏這時候，<b>帳單也來了</b>', '冷氣壞掉、公司停薪。現金不夠，再好的股票也得賣。'], ['所以，<b>你會怎麼做</b>', '說的和做的都算數。小六會幫你找出真正的投資個性。']];
+const DOTS = ['開頭', '股市起伏', '突發帳單', '8 種角色', '開始測驗'];
 let onScroll = null;
 addEventListener('scroll', () => onScroll && requestAnimationFrame(() => onScroll?.()), { passive: true });
 addEventListener('resize', () => onScroll?.());
 function homeScroll() {
   const st = $('.story'), pa = $('.parade'), rp = $('#rp'), rg = $('#rg'), tr = $('.track'), caps = [...app.querySelectorAll('.caps>div')], pcs = [...app.querySelectorAll('.pc')], len = rp.getTotalLength();
+  // 進度點：每個點對應一個捲動位置
+  const bs = [...app.querySelectorAll('#dots button')], top = el => el.getBoundingClientRect().top + scrollY;
+  const spots = () => [0, top(st), top(st) + Math.max(0, st.offsetHeight - innerHeight) * .62, top(pa), document.documentElement.scrollHeight - innerHeight];
+  const mark = () => { const t = spots(); let n = 0; t.forEach((y, i) => { if (scrollY >= y - innerHeight * (i === 2 ? .1 : .45)) n = i; }); bs.forEach((b, i) => { b.classList.toggle('on', i === n); i === n ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); }); };
+  bs.forEach((b, i) => b.onclick = () => scrollTo({ top: spots()[i], behavior: CALM ? 'auto' : 'smooth' }));
+  onScroll = mark; mark();
   if (CALM) { rg.setAttribute('transform', 'translate(975 72)'); $('#rb1').setAttribute('opacity', 1); return; }
   rp.style.strokeDasharray = len;
   const prog = el => { const b = el.getBoundingClientRect(); return clamp(-b.top / (b.height - innerHeight), 0, 1); };
   (onScroll = () => {
+    mark();
     const p = prog(st), L = clamp(p * 1.08, 0.01, 1) * len, a = rp.getPointAtLength(L), z = rp.getPointAtLength(Math.max(0, L - 12));
     rp.style.strokeDashoffset = len - L;
     rg.setAttribute('transform', `translate(${a.x.toFixed(1)} ${a.y.toFixed(1)}) rotate(${clamp((a.y - z.y) * 1.4, -16, 16).toFixed(1)})`);
@@ -343,7 +354,7 @@ function home() {
   const R = 100, dx = 158, dy = 183, pos = [[-2, 0], [-1, -.5], [-1, .5], [0, -1], [0, 1], [1, -.5], [1, .5], [2, 0]];
   let ci = 0;
   const cell = (k, [c, r]) => `<a style="--i:${k === 'G' ? 0 : ++ci}"><polygon points="${hexPts(c * dx, r * dy + 9, R)}" fill="#1b2350" opacity=".07"/><polygon class="hp" points="${hexPts(c * dx, r * dy, R)}" fill="${k === 'G' ? '#e9edff' : '#fff'}" stroke="url(#hi)" stroke-width="4" stroke-linejoin="round"/>${at(mascot(k), c * dx, r * dy, 138)}</a>`;
-  show(`<div class="home"><div><h1>你是哪一型<br><b>投資人</b></h1><p>先勾選目前的狀態，回答 9 個情境，再管理一年的薪水、帳單和股票。小六會從你的回答和實際操作，找出最像你的投資角色。</p>
+  show(`<nav id="dots" aria-label="首頁段落">${DOTS.map(t => `<button aria-label="${t}"><i></i><span>${t}</span></button>`).join('')}</nav><div class="home"><div><h1>你是哪一型<br><b>投資人</b></h1><p>先勾選目前的狀態，回答 9 個情境，再管理一年的薪水、帳單和股票。小六會從你的回答和實際操作，找出最像你的投資角色。</p>
 <div class="row"><button class="btn" id="go">開始測驗</button><button class="btn alt" id="gal">看 8 種角色</button></div><p class="small mut" style="margin:18px 0 0">約 5 分鐘，不需要投資經驗，也不會問個資</p><span class="hint"><svg viewBox="0 0 22 26" fill="none" stroke="#1a44ee" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3V22M3 14L11 22L19 14"/></svg>往下滑，跟小六走一趟</span></div>
 <svg class="hive" viewBox="-420 -290 840 580" role="img" aria-label="八種投資角色圍繞著帶領者小六"><defs>${IRIDEF('hi')}</defs>${Object.keys(TYPES).map((k, i) => cell(k, pos[i])).join('')}${cell('G', [0, 0])}</svg></div>
 <section class="story"><div class="stage"><div class="caps">${STORY.map(([a, b], i) => `<div class="${i ? '' : 'on'}"><h2>${a}</h2><p>${b}</p></div>`).join('')}</div>

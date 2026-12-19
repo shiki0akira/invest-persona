@@ -228,16 +228,17 @@ const TYPES = {
 const ALN = [['現金與定存', '應付帳單和突發支出'], ['債券', '降低整體波動'], ['指數型基金', '分散到整個市場'], ['個股', '自己研究、能承受虧損的部分'], ['短線練習', '全部賠光也不影響生活的錢']];
 
 // 選項分數：＋2 到 －2，對應該題的軸
+// 題型參考公開的風險問卷與設計原則自行編寫，未經正式信效度驗證
 const QS = [
-  ['risk', '尾牙抽中 10 萬元，你第一個念頭是？', [['全部存起來，先安心再說', -2], ['拿一半投資，一半留著', 1], ['終於可以買那檔盯很久的股票', 2], ['拿一小部分試試看', -1]], '先來暖身，沒有標準答案。'],
-  ['time', '你希望一筆投資多久看到成果？', [['十年以上也沒關係', 2], ['幾天到幾週', -2], ['三到五年', 1], ['半年到一年', -1]], '想想你平常的耐性。'],
-  ['mind', '朋友傳來一檔「穩賺」的股票，你會？', [['感覺對了就先買一點', -2], ['去查財報和公司在做什麼', 2], ['看看網路上大家怎麼說', -1], ['先問他為什麼穩賺', 1]], '這種訊息你一定收過。'],
-  ['risk', '你的投資一週內跌了 20%，你最可能？', [['睡不著，想先賣掉', -2], ['有點擔心，先不看', -1], ['趁便宜再買一些', 2], ['照原本計畫，不特別動', 1]], '老實回答就好，我不會笑你。'],
-  ['time', '你多久看一次股價？', [['每天好幾次', -2], ['想到才看，可能幾個月', 2], ['每週看一下', -1], ['每個月看一次', 1]], '打開看盤軟體也算喔。'],
-  ['mind', '你賣出一筆投資，通常是因為？', [['到了事先設定的條件', 2], ['心裡覺得怪怪的', -2], ['看到新聞很緊張', -1], ['當初買進的理由消失了', 1]], '沒投資過的話，想像一下就好。'],
-  ['risk', '四個遊戲只能玩一個，你選？', [['穩拿 1,000 元', -2], ['九成機率拿 1,200 元', -1], ['一半機率拿 2,500 元', 1], ['一成機率拿 15,000 元', 2]], '憑第一反應選。'],
-  ['time', '哪一句話最像你？', [['趁熱打鐵，有賺就收', -2], ['看準一段行情，做完再休息', -1], ['買了先放著，定期檢查', 1], ['時間是最好的朋友', 2]], '快完成第一階段了。'],
-  ['mind', '要選一家餐廳慶生，你會？', [['路過看到順眼就進去', -2], ['列表比較價格、評價和距離', 2], ['選朋友說好吃的', -1], ['挑兩三家看菜單再決定', 1]], '最後一題，看看你平常怎麼做決定。']
+  ['risk', '突然多了 10 萬元，目前沒有急用。你會怎麼安排？', [['全部存起來', -2], ['大約一半拿去投資', 1], ['八成以上拿去投資', 2], ['大約兩成拿去投資', -1]], '先來暖身，沒有標準答案。'],
+  ['time', '如果現在買進一項投資，你打算放多久？', [['五年以上', 2], ['不到三個月', -2], ['一年到五年', 1], ['三個月到一年', -1]], '選你真的做得到的時間。'],
+  ['mind', '朋友跟你說他很看好一檔股票，你會？', [['直覺不錯，就先買一點', -2], ['查這家公司做什麼、有沒有賺錢，再決定', 2], ['大概看一下，順眼就買', -1], ['先問他看好的理由，再想想', 1]], '這種訊息你可能收過。'],
+  ['risk', '你投資了 10 萬元，後來整個市場下跌，只剩 8 萬元。你最可能？', [['全部賣掉', -2], ['賣掉一部分', -1], ['再多買一些', 2], ['不買也不賣', 1]], '老實回答就好，我不會笑你。'],
+  ['time', '你買的基金一年來幾乎沒漲，你願意再等多久？', [['不等了，想換別的', -2], ['三年以上', 2], ['三個月左右', -1], ['一到兩年', 1]], '想想你平常的耐性。'],
+  ['mind', '你決定賣出一項投資，最可能是因為？', [['達到我事先寫下的條件', 2], ['直覺告訴我該賣了', -2], ['最近的氣氛讓我不放心', -1], ['當初買進的理由不見了', 1]], '沒投資過的話，想像一下就好。'],
+  ['risk', '四個遊戲只能玩一次，沒中就是 0 元。你選？', [['一定拿到 1,000 元', -2], ['九成機率拿 1,200 元', -1], ['一半機率拿 2,500 元', 1], ['一成機率拿 15,000 元', 2]], '不用計算，選你想玩的。'],
+  ['time', '有一筆錢五年內用不到，你比較想怎麼投資？', [['幾天到幾週就換一次', -2], ['幾個月調整一次', -1], ['一年檢查一次，需要才調整', 1], ['買了就放著，五年內不打算換', 2]], '快完成第一階段了。'],
+  ['mind', '要換一支新手機，你會？', [['看到喜歡的就買', -2], ['列出需求和預算，逐項比較', 2], ['逛一下，憑印象挑一支', -1], ['挑兩三支比較，再決定', 1]], '最後一題，看看你平常怎麼做決定。']
 ];
 
 // 虛構行情（每月漲跌 %）＋生活事件
@@ -342,10 +343,10 @@ function simScore(s) {
   s.acts.forEach((a, i) => { const r = i ? SC[s.sc].r[i - 1] : 5; if (Math.abs(r) < 5) return; big++; const k = a * Math.sign(r); if (k > 0) chase++; else if (k < 0) con++; else still++; });
   return { risk: clamp((avg(s.exp) - avg(hold(s.sc).exp)) * 3.2), time: clamp(1 - trades / 5), mind: clamp((con - chase + still * .35) / big), trades, con, chase, big };
 }
-function evaluate(ans, s) {          // 問卷 60%、模擬操作 40%
+function evaluate(ans, s) {          // 問卷 60%、模擬操作 40%；買賣看不出背後的理由，所以決策方式改為 80%、20%
   const say = { risk: 0, time: 0, mind: 0 }; QS.forEach((q, i) => say[q[0]] += q[2][ans[i]][1] / 6);
   const act = simScore(s), fin = {};
-  for (const k in say) fin[k] = say[k] * .6 + act[k] * .4 || act[k] || say[k] || .01;
+  for (const k in say) fin[k] = say[k] * (k === 'mind' ? .8 : .6) + act[k] * (k === 'mind' ? .2 : .4) || act[k] || say[k] || .01;
   const code = (fin.risk > 0 ? 'B' : 'S') + (fin.time > 0 ? 'L' : 'Q') + (fin.mind > 0 ? 'R' : 'I');
   const gap = avg(Object.keys(say).map(k => Math.abs(say[k] - act[k]))), five = v => Math.round(clamp(3 + v * 2.4, 1, 5));
   const buf = avg(s.buf);
@@ -417,12 +418,13 @@ function home() {
   let ci = 0;
   const cell = (k, [c, r]) => `<a data-k="${k}" style="--i:${k === 'G' ? 0 : ++ci}"><polygon points="${hexPts(c * dx, r * dy + 9, R)}" fill="#1b2350" opacity=".07"/><polygon class="hp" points="${hexPts(c * dx, r * dy, R)}" fill="${k === 'G' ? '#e9edff' : '#fff'}" stroke="url(#hi)" stroke-width="4" stroke-linejoin="round"/>${at(mascot(k), c * dx, r * dy, 138)}</a>`;
   show(`${dotNav(DOTS, '首頁段落')}<div class="home"><div><h1>你是哪一型<br><b>投資人</b></h1><p>先勾選目前的狀態，回答 9 個情境，再管理一年的薪水、帳單和股票。小六會從你的回答和實際操作，找出最像你的投資角色。</p>
-<div class="row"><button class="btn" id="go">開始測驗</button><button class="btn alt" id="gal">看 8 種角色</button></div><p class="small mut" style="margin:18px 0 0">約 5 分鐘，不需要投資經驗，也不會問個資</p><span class="hint"><svg viewBox="0 0 22 26" fill="none" stroke="#1a44ee" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3V22M3 14L11 22L19 14"/></svg>往下滑，跟小六走一趟</span></div>
+<div class="row"><button class="btn" id="go">開始測驗</button><button class="btn alt" id="gal">看 8 種角色</button></div><p class="small mut" style="margin:18px 0 0">約 5 分鐘，不需要投資經驗，也不會問個資。<br>這是課堂作品，結果僅供學習和娛樂，不是投資建議。</p><span class="hint"><svg viewBox="0 0 22 26" fill="none" stroke="#1a44ee" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3V22M3 14L11 22L19 14"/></svg>往下滑，跟小六走一趟</span></div>
 <svg class="hive" viewBox="-420 -290 840 580" role="img" aria-label="八種投資角色圍繞著帶領者小六"><defs>${IRIDEF('hi')}</defs>${Object.keys(TYPES).map((k, i) => cell(k, pos[i])).join('')}${cell('G', [0, 0])}</svg></div>
 <section class="story"><div class="stage"><div class="caps">${STORY.map(([a, b], i) => `<div class="${i ? '' : 'on'}"><h2>${a}</h2><p>${b}</p></div>`).join('')}</div>
 <svg class="road" viewBox="0 0 1000 430" aria-hidden="true"><defs>${IRIDEF('rd')}</defs><path d="M0 400H1000" stroke="#d5d5da" stroke-width="2"/><path d="${ROAD}" fill="none" stroke="#dcdfe8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path id="rp" d="${ROAD}" fill="none" stroke="#1a44ee" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><g id="rb1" opacity="0"><rect x="600" y="60" width="190" height="104" rx="12" fill="${INK}" stroke="url(#rd)" stroke-width="5"/><text x="622" y="102" font-size="22" font-weight="700" fill="#fff">突發帳單</text><text x="622" y="140" font-size="28" font-weight="800" fill="#ffb3dc">－47,700</text></g><g id="rg">${at(mascot('G'), 0, -62, 140)}</g></svg></div></section>
 <section class="parade"><div class="stage"><h2>哪一個角色<b>最像你</b></h2><div class="mask"><div class="track">${Object.entries(TYPES).map(([k, T], i) => `<div class="pc"><svg viewBox="-260 -235 520 470"><defs>${IRIDEF('p' + i)}</defs><polygon points="${hexPts(0, 0, 252)}" fill="#fff" stroke="url(#p${i})" stroke-width="5" stroke-linejoin="round"/>${at(mascot(k), 0, 0, 380)}</svg><h3>${T.n}</h3><p class="mut">${T.t.join('、')}</p><p>${T.s}</p></div>`).join('')}</div></div></div></section>
-<section class="end">${mascot('G')}<div><h2>準備好<b>認識自己</b>了嗎</h2><div class="steps"><div><strong>9</strong><span>個生活情境，說說你會怎麼選</span></div><div><strong>12</strong><span>個月的行情和帳單，看你實際怎麼做</span></div><div><strong>1</strong><span>張專屬限動卡，帶走你的投資角色</span></div><div><strong>AI</strong><span>家教提示詞，用你的紀錄繼續學投資</span></div></div><button class="btn" id="go2">開始測驗</button></div></section>`, '首頁');
+<section class="end">${mascot('G')}<div><h2>準備好<b>認識自己</b>了嗎</h2><div class="steps"><div><strong>9</strong><span>個生活情境，說說你會怎麼選</span></div><div><strong>12</strong><span>個月的行情和帳單，看你實際怎麼做</span></div><div><strong>1</strong><span>張專屬限動卡，帶走你的投資角色</span></div><div><strong>AI</strong><span>家教提示詞，用你的紀錄繼續學投資</span></div></div><button class="btn" id="go2">開始測驗</button></div></section>
+<p class="note"><strong>使用前請先了解</strong><br>本網站是課堂作品，行情和帳單都是虛構的。題目參考公開風險問卷的題型自行編寫，沒有經過正式驗證，不能代替金融機構的風險評估。結果和組合示例僅供學習和娛樂，不是投資建議，也不保證任何報酬。實際投資可能虧損，請依自己的狀況判斷，需要時諮詢合格的專業人員。</p>`, '首頁');
   homeScroll();
   $('#go').onclick = $('#go2').onclick = () => { ans = []; res = null; status(); };
 }
@@ -449,7 +451,7 @@ function brief() {
   show(`<div class="quiz"><div class="guide"><p class="say">說完了，接下來看你怎麼做。</p>${mascot('G')}</div><div><h2>第二階段：過完<b>這一年</b></h2>
 <div class="panel" style="margin:24px 0"><dl><dt>開局現金</dt><dd>50,000 元</dd><dt>開局股票</dt><dd>50,000 元</dd><dt>每月薪水</dt><dd>＋23,000 元</dd><dt>每月生活費</dt><dd>－17,500 元</dd></dl></div>
 <p>每個月看完行情，決定買進、不動或賣出，每次最多 25,000 元。這一年還會有突發帳單，<strong>現金不夠時，系統會直接賣掉你的股票來付。</strong></p>
-<p class="small mut" style="margin:12px 0 24px">行情為虛構，不計手續費和稅。紅色代表上漲，綠色代表下跌。</p><div class="row"><button class="btn" id="go">開始第 1 個月</button><button class="link" id="back">回上一題</button></div></div></div>`, '準備');
+<p class="small mut" style="margin:12px 0 24px">每個人的起點都相同，和剛才填的狀態無關。行情為虛構，不計手續費和稅。紅色代表上漲，綠色代表下跌。</p><div class="row"><button class="btn" id="go">開始第 1 個月</button><button class="link" id="back">回上一題</button></div></div></div>`, '準備');
   $('#go').onclick = () => { sim = newSim(Math.floor(Math.random() * SC.length)); sim.news = {}; month(); };
   $('#back').onclick = () => quiz(8);
 }
@@ -544,7 +546,7 @@ ${Object.keys(st).length ? '<label class="chk"><input type="checkbox" id="wst" c
 <div><h3 style="margin-bottom:10px">AI 會看到的內容</h3><pre id="pv" tabindex="0" aria-label="要給 AI 的內容"></pre></div></div></section>
 <section class="sec" id="card"><h2>帶走你的<b>限動卡</b></h2><div class="share"><img id="img" alt="${T.n}限動分享卡"><div><label for="nm">卡片上的名字（可不填）</label><input id="nm" maxlength="10" autocomplete="off" placeholder="最多 10 個字"><div class="row"><button class="btn" id="dl">下載圖片</button><button class="btn alt" id="sh" hidden>分享</button></div><p class="small mut" style="margin:16px 0 0" id="msg" role="status">1080 × 1920，可直接放上限時動態。用手機時也可以長按圖片儲存。</p></div></div></section>
 <div class="row" style="margin-top:56px"><button class="btn alt" id="again">再測一次</button></div>
-<p class="note">本測驗為課堂作品，行情與結果僅供學習和娛樂。知名投資人的比較只談投資風格，和本人無關，也不代表其認可。</p>`, '結果');
+<p class="note">本測驗為課堂作品，行情為虛構，題目未經正式驗證，結果僅供學習和娛樂，不是投資建議。知名投資人的比較只談投資風格，和本人無關，也不代表其認可。</p>`, '結果');
   const bs = [...app.querySelectorAll('#dots button')], parts = [$('.hero'), ...app.querySelectorAll('.sec')];
   (onScroll = () => { let n = 0; parts.forEach((e, i) => { if (i && e.offsetTop <= scrollY + innerHeight * .4) n = i; }); setDot(bs, n); })();
   bs.forEach((b, i) => b.onclick = () => scrollTo({ top: i ? parts[i].offsetTop - 36 : 0, behavior: CALM ? 'auto' : 'smooth' }));
@@ -588,7 +590,7 @@ ${ASK[mode][2]}
 - 不確定的事請直接說不確定。提到稅、費用或法規時，提醒我查官方的最新資料。
 
 ## 背景
-以下來自一個課堂作品「投資人格測驗」。行情是虛構的，分類是固定規則算出來的，不是正式的心理或理財評估，請當作聊天的起點就好。
+以下來自一個課堂作品「投資人格測驗」。行情是虛構的，題目是自行編寫、未經正式驗證，分類由固定規則算出，不是正式的心理或理財評估，請當作聊天的起點就好。
 
 ## 我的結果
 - 類型：${T.n}（${T.t.join('、')}）

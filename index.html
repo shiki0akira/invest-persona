@@ -661,7 +661,7 @@ function tutor() {
 const toImg = svg => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); });
 async function card() {
   const { code, idx } = res, T = TYPES[code], F = 'Montserrat,"Noto Sans TC","Microsoft JhengHei",sans-serif', who = name || '神祕投資人';
-  const txt = T.n + T.s + T.t.join('') + who + idx.map(x => x[0]).join('') + '投資人格測驗開局個月後持卡人你是哪一型？0123456789,、，';
+  const txt = T.n + T.who + '風格相似的投資人' + T.s + T.t.join('') + who + idx.map(x => x[0]).join('') + '投資人格測驗開局個月後持卡人你是哪一型？0123456789,、，';
   await Promise.race([Promise.all(['900 20px "Noto Sans TC"', '700 20px "Noto Sans TC"', '400 20px "Noto Sans TC"', '800 20px Montserrat'].map(f => document.fonts.load(f, txt))).catch(() => {}), new Promise(r => setTimeout(r, 2500))]);
   const pic = await toImg(mascot(code, 'width="600" height="600"'));
   const c = document.createElement('canvas'); c.width = 1080; c.height = 1920; const x = c.getContext('2d');
@@ -691,8 +691,10 @@ async function card() {
   hex(q => q[1] * R / 5); x.fillStyle = 'rgba(92,131,255,.85)'; x.fill(); hex(() => R); x.lineWidth = 5; x.strokeStyle = grad(cx - R, cy - R, cx + R, cy + R); x.stroke();
   idx.forEach((q, i) => { const a = Math.cos(ORDER[i]) * R, b = Math.sin(ORDER[i]) * R; if (Math.abs(b) < 1) { const al = a < 0 ? 'right' : 'left', X = cx + a + Math.sign(a) * 12; t(q[0], X, cy - 4, '700 24px', '#fff', al); t(q[1], X, cy + 28, '800 28px', '#b9a8ff', al); } else { const Y = cy + b + (b < 0 ? -16 : 36), X = cx + a * 1.25 - 10; t(q[0], X, Y, '700 24px', '#fff', 'center'); const w = x.measureText(q[0]).width; t(q[1], X + 6 + w / 2, Y, '800 28px', '#b9a8ff'); } });
   x.setLineDash([14, 12]); x.lineWidth = 4; x.strokeStyle = '#66727e'; x.beginPath(); x.moveTo(56, ny); x.lineTo(W - 56, ny); x.stroke(); x.setLineDash([]);
-  t('持卡人', 56, 1200, '400 28px', '#aab3bd'); t(who, 56, 1258, '700 46px', '#fff');
-  x.fillStyle = '#fff'; for (let i = 0, bx = 600; bx < W - 66; i++) { const w = [3, 7, 4, 10, 3, 5][(i * 5 + code.charCodeAt(i % 3)) % 6]; x.fillRect(bx, 1168, w, 92); bx += w + [4, 6, 9][(i * 7) % 3]; }
+  const fit = (s, X, Y, max) => { let z = 46; do x.font = `700 ${z}px ${F}`; while (x.measureText(s).width > max && --z > 24); t(s, X, Y, `700 ${z}px`, '#fff'); };
+  t('持卡人', 56, 1196, '400 28px', '#aab3bd'); fit(who, 56, 1254, 350);
+  t('風格相似的投資人', 446, 1196, '400 28px', '#aab3bd'); fit(T.who, 446, 1254, W - 56 - 446);
+  x.fillStyle = '#fff'; for (let i = 0, bx = 600; bx < W - 66; i++) { const w = [3, 7, 4, 10, 3, 5][(i * 5 + code.charCodeAt(i % 3)) % 6]; x.fillRect(bx, 1296, w, 58); bx += w + [4, 6, 9][(i * 7) % 3]; }
   t('你是哪一型投資人？', 56, 1342, '700 34px', '#e3e7ec');
   return c;
 }

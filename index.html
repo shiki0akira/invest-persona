@@ -33,7 +33,7 @@ dialog{border:2px solid transparent;border-radius:14px;padding:28px;max-width:mi
 .opts{display:grid;gap:12px;margin:24px 0 16px}.opts button{display:flex;gap:14px;align-items:center;text-align:left;min-height:60px;padding:12px 18px;border:2px solid transparent;border-radius:10px;background:#fff;box-shadow:0 3px 10px #1b23500d}
 .opts button:hover,.opts button.sel{background:linear-gradient(#fff,#fff) padding-box,var(--iri) border-box;box-shadow:0 8px 20px #1b23501c}
 .opts i{flex:none;width:34px;height:30px;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:14px;background:#eceef4;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}.opts button.sel i{background:var(--blue);color:#fff}
-fieldset{border:0;margin:0;padding:0}legend{padding:0;font-weight:700;margin-bottom:8px}.sts{display:grid;gap:10px;margin-top:16px}.sts legend{margin-bottom:5px}.chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{position:relative;cursor:pointer}.chips input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+fieldset{border:0;margin:0;padding:0}legend{padding:0;font-weight:700;margin-bottom:8px}.sts{display:grid;gap:30px;margin-top:28px}.sts legend{margin-bottom:12px}.chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{position:relative;cursor:pointer}.chips input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
 .chips span{display:block;padding:9px 18px;min-height:44px;border-radius:8px;border:2px solid transparent;background:#fff;box-shadow:0 3px 10px #1b23500d;font-size:15px;transition:transform .15s}.chips label:hover span{background:linear-gradient(#fff,#fff) padding-box,var(--iri) border-box}.chips input:checked+span{background:linear-gradient(var(--blue),var(--blue)) padding-box,var(--iri) border-box;color:#fff;font-weight:700;transform:scale(1.03)}.chips input:focus-visible+span{outline:3px solid var(--blue);outline-offset:3px}
 .term{display:inline;background:none;border:0;padding:0 1px;margin:0;font:inherit;color:inherit;line-height:inherit;text-decoration:underline dotted 2px;text-underline-offset:5px;text-decoration-color:#8d9cf0}.star .term{text-decoration-color:#fff}.term:hover,.term[aria-expanded=true]{background:#1a44ee1f;border-radius:4px}.star .term:hover,.star .term[aria-expanded=true]{background:#ffffff33}
 .ask{font-size:14px;color:var(--mut);margin-top:4px}.ask .term{margin-left:10px;color:var(--ink);padding:6px 1px}
@@ -51,7 +51,7 @@ dl{margin:0;display:grid;grid-template-columns:auto auto;gap:8px 12px}dt{color:v
 .net{font-size:34px;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums;margin-bottom:14px}.mix{display:flex;height:14px;border-radius:7px;overflow:hidden;background:#dfe3ee;margin:14px 0 4px}.mix i{background:var(--blue)}
 .sim{grid-template-rows:1fr auto}.sim>:first-child{grid-row:1/3}.acts{display:grid;gap:10px}.acts .btn{padding:10px 20px;min-height:54px;line-height:1.3;display:flex;justify-content:space-between;align-items:center}.acts .btn:only-child{justify-content:center}.acts span{display:block;font-size:13px;font-weight:400}
 .up{color:var(--up)}.down{color:var(--down)}
-.wf{display:grid;gap:12px;margin:26px 0}.wf div{display:grid;grid-template-columns:8em minmax(0,1fr) 7em;gap:14px;align-items:center}.wf u{position:relative;height:26px;text-decoration:none;background:#e8e8ec;border-radius:5px}.wf u i{position:absolute;top:0;bottom:0;border-radius:5px;background:var(--blue)}.wf strong{text-align:right;font-variant-numeric:tabular-nums}
+.wf{display:grid;gap:18px;margin:30px 0}.wf div{display:grid;grid-template-columns:8em minmax(0,1fr) 7em;gap:14px;align-items:center}.wf u{position:relative;height:26px;text-decoration:none;background:#e8e8ec;border-radius:5px}.wf u i{position:absolute;top:0;bottom:0;border-radius:5px;background:var(--blue)}.wf strong{text-align:right;font-variant-numeric:tabular-nums}
 .sec{scroll-margin-top:36px;margin-top:clamp(52px,7vw,84px)}.sec>h2{margin-bottom:24px}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}.hero>svg{width:100%;height:auto;max-height:560px}
 .traits{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.traits span{background:linear-gradient(#fff,#fff) padding-box,var(--iri) border-box;border:2px solid transparent;border-radius:20px;padding:3px 16px;font-weight:700}
@@ -66,26 +66,27 @@ ul{margin:10px 0 0;padding-left:1.2em}li{margin:6px 0}
 #nm{width:100%;max-width:320px;min-height:50px;border-radius:8px;border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--iri) border-box;padding:8px 16px;display:block;margin:6px 0 20px}
 .gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 20px;margin:28px 0}.gal div{text-align:center}.gal svg{width:100%;max-width:210px;margin:auto;height:auto}.gal div.me h3{color:var(--blue)}.gal p{font-size:14px;color:var(--mut)}
 .note{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
-@media(max-width:860px){.sim{grid-template-rows:none}.sim>:first-child{grid-row:auto}.acts:has([data-a]){grid-template-columns:repeat(3,minmax(0,1fr));position:sticky;bottom:8px;z-index:1}.acts [data-a]{flex-direction:column;justify-content:center;padding:8px 4px;min-height:64px}.home,.quiz,.sim,.hero,.two,.pals,.share{grid-template-columns:minmax(0,1fr)}.share img{max-width:320px;margin:auto}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:861px){.quiz:has(.sts) .guide{position:sticky;top:max(24px,calc(50svh - 230px));align-self:start}}
+@media(max-width:860px){.sim{grid-template-rows:none}.sim>:first-child{grid-row:auto}.acts:has([data-a]){grid-template-columns:repeat(3,minmax(0,1fr));position:sticky;bottom:0;z-index:1;background:#f3f3f3;margin:0 -8px;padding:10px 8px 14px}.acts [data-a]:disabled{opacity:1;color:#a3a6ae;background:#e9e9ed;border-color:#e9e9ed}.acts [data-a]{flex-direction:column;justify-content:center;padding:8px 4px;min-height:64px}.home,.quiz,.sim,.hero,.two,.pals,.share{grid-template-columns:minmax(0,1fr)}.share img{max-width:320px;margin:auto}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}
 .quiz{gap:22px;align-content:start}.guide{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:center}.guide svg{order:-1;width:84px}.hero>svg{max-height:380px}}
 @media(max-width:700px){#slide{padding:76px 26px 40px}#brand{position:absolute;left:16px;top:10px;width:auto;grid-template-columns:auto auto;align-items:center;gap:6px}#brand svg{width:38px;height:38px}
 #steps{position:absolute;left:auto;right:22px;top:24px;transform:none;grid-auto-flow:column;gap:8px;align-items:center}#steps li{gap:0 6px;height:24px}#steps li+li:before{display:none}#steps li:not(.on){grid-template-columns:12px}#steps li:not(.on) span{display:none}#steps .on{grid-template-columns:12px auto auto}#steps em{position:static;font-size:14px}
-.panel{padding:14px}#chart{height:200px}.net{font-size:28px;margin-bottom:8px}.wf div{grid-template-columns:minmax(0,1fr) auto}.wf u{grid-column:1/3;grid-row:2;height:18px}.al div{grid-template-columns:minmax(0,1fr) 3em}.al u{grid-column:1/3;grid-row:2}.al small{grid-column:1/3;margin-top:-8px}.acts{gap:8px}.talk{grid-template-columns:56px minmax(0,1fr)}.talk svg{width:56px;height:56px}.pal{grid-template-columns:96px minmax(0,1fr)}.pal svg{width:96px}}
+.panel{padding:14px}#chart{height:200px}.net{font-size:28px;margin-bottom:8px}.wf{gap:20px}.wf div{grid-template-columns:minmax(0,1fr) auto;gap:6px 14px}.wf u{grid-column:1/3;grid-row:2;height:18px}.al{gap:22px}.al div{grid-template-columns:minmax(0,1fr) 3em;gap:6px 14px}.al u{grid-column:1/3;grid-row:2}.al small{grid-column:1/3;margin-top:0}.acts{gap:8px}.talk{grid-template-columns:56px minmax(0,1fr)}.talk svg{width:56px;height:56px}.pal{grid-template-columns:96px minmax(0,1fr)}.pal svg{width:96px}}
 
 #dots{position:fixed;z-index:5;left:34px;top:50%;transform:translateY(-50%);display:grid}#dots button{position:relative;width:44px;height:34px;padding:0;border:0;background:none;display:grid;place-items:center}
 #dots i{width:10px;height:10px;border-radius:5px;background:#bfc1c9;transition:height .25s,background .25s}#dots button:hover i{background:var(--ink)}#dots button.on i,#dots button.on:hover i{height:28px;background:var(--blue)}
 #dots span{position:absolute;left:42px;white-space:nowrap;font-size:13px;font-weight:700;background:var(--ink);color:#fff;border-radius:6px;padding:4px 10px;opacity:0;pointer-events:none;transition:opacity .15s}#dots button:hover span,#dots button:focus-visible span{opacity:1}
 .hint{display:inline-flex;gap:10px;align-items:center;margin-top:26px;font-weight:700;font-size:15px}.hint svg{width:22px}
-.home{min-height:calc(100svh - 70px);padding-bottom:40px}.home p{text-wrap:pretty}
-.story{height:380vh;margin-top:40px}.stage{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;gap:18px;overflow:clip}
-.caps{position:relative;min-height:150px}.caps>div{position:absolute;inset:0;opacity:0;transform:translateY(26px);transition:opacity .35s,transform .35s}.caps>.on{opacity:1;transform:none}.caps p{margin-top:12px;font-size:18px;max-width:34em}
+.home{min-height:min(calc(100svh - 70px),640px)}.home p{text-wrap:pretty}
+.story{height:330vh;margin-top:40px}.stage{position:sticky;top:var(--top,0px);max-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:18px;overflow:clip}
+.caps{position:relative;min-height:112px}.caps>div{position:absolute;inset:0;opacity:0;transform:translateY(26px);transition:opacity .35s,transform .35s}.caps>.on{opacity:1;transform:none}.caps p{margin-top:12px;font-size:18px;max-width:34em}
 .story svg.road{width:100%;height:auto;max-height:58svh;overflow:visible}
-.mask{overflow:clip;padding:8px 0;-webkit-mask:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000);mask:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000)}.parade{height:460vh}.track{display:flex;gap:28px;width:max-content;will-change:transform;padding:0 calc(50vw - 260px) 0 0}.pc{width:min(400px,74vw);text-align:center}.pc svg{width:100%;height:auto;max-height:52svh}.pc h3{font-size:26px;font-weight:900;margin-top:4px}
-.end{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;padding:80px 0 40px}.end>svg{width:100%;max-width:380px;height:auto;margin:auto}.steps{display:grid;gap:18px;margin:26px 0 32px}.steps div{display:grid;grid-template-columns:92px 1fr;align-items:center}.steps strong{font-size:48px;font-weight:800;line-height:1;color:var(--blue)}
+.mask{overflow:clip;padding:8px 0;-webkit-mask:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000);mask:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000)}.parade{height:410vh;margin-top:110px}.track{display:flex;gap:28px;width:max-content;will-change:transform;padding:0 calc(50vw - 260px) 0 0}.pc{width:min(400px,74vw);text-align:center}.pc svg{width:100%;height:auto;max-height:52svh}.pc h3{font-size:26px;font-weight:900;margin-top:4px}
+.end{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;padding:110px 0 40px}.end>svg{width:100%;max-width:380px;height:auto;margin:auto}.steps{display:grid;gap:18px;margin:26px 0 32px}.steps div{display:grid;grid-template-columns:92px 1fr;align-items:center}.steps strong{font-size:48px;font-weight:800;line-height:1;color:var(--blue)}
 #veil{position:fixed;inset:0;z-index:9;background:#f3f3f3;display:grid;place-content:center;justify-items:center;gap:10px;font-weight:700;font-size:20px}#veil svg{width:300px;height:300px}
 .conf{position:fixed;inset:0;pointer-events:none;z-index:8;overflow:hidden}.conf i{position:absolute;left:50%;top:38%;width:var(--s);height:calc(var(--s)*.87);background:var(--c);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);opacity:0}
-@media(max-width:860px){.end{grid-template-columns:minmax(0,1fr);padding-top:40px}.end>svg{max-width:220px;order:-1}.home{min-height:0}}
-@media(max-width:700px){#dots{left:auto;right:0}#dots button{width:24px;height:30px}#dots i{width:8px;height:8px}#dots button.on i{height:22px}#dots span{display:none}.caps{min-height:190px}.caps p{font-size:16px}.track{padding-right:12vw}}
+@media(max-width:860px){.end{grid-template-columns:minmax(0,1fr);padding-top:72px;gap:28px}.parade{margin-top:72px}.story{margin-top:64px}.end>svg{max-width:220px;order:-1}.home{min-height:0}}
+@media(max-width:700px){#dots{left:auto;right:0}#dots button{width:24px;height:30px}#dots i{width:8px;height:8px}#dots button.on i{height:22px}#dots span{display:none}#app{margin:0 auto}.caps{min-height:136px}.caps p{font-size:16px}.track{padding-right:12vw}}
 @media(prefers-reduced-motion:reduce){.story,.parade{height:auto;margin:60px 0}.stage{position:static;height:auto}.caps{display:grid;gap:24px}.caps>div{position:static;opacity:1;transform:none}.track{width:auto;flex-wrap:wrap;justify-content:center;padding:0;transform:none!important}.pc{width:min(240px,42%);transform:none!important}}
 @media(prefers-reduced-motion:no-preference){
 .mb,.me,.mp{transform-box:fill-box}.mb{transform-origin:50% 100%;animation:bob 2.6s ease-in-out var(--d) infinite}.me{transform-origin:50% 50%;animation:blink 4.6s linear var(--d) infinite}.mp{transform-origin:0 100%;animation:prop 2.6s ease-in-out var(--d) infinite}
@@ -257,6 +258,7 @@ const NEWS = {
 
 // 目前狀態：只影響組合示例和提醒，不影響 8 型分類，也不會儲存或傳送
 const ST = [
+  ['age', '年齡區間', ['24 歲以下', '25 到 34 歲', '35 到 49 歲', '50 到 64 歲', '65 歲以上']],
   ['exp', '投資經驗', ['還沒開始', '一年以內', '一到五年', '五年以上']],
   ['save', '每月大概能存下多少', ['幾乎存不下', '一成左右', '兩到三成', '三成以上']],
   ['fund', '備用金能撐多久', ['不到 1 個月', '1 到 3 個月', '3 到 6 個月', '6 個月以上']],
@@ -306,6 +308,8 @@ function adjust(al, st) {
   const move = (pts, to, from, text) => { let left = pts; for (const i of from) { const x = Math.min(left, a[i]); a[i] -= x; a[to] += x; left -= x; } if (left < pts) why.push(text); };
   if (st.when === 0) move(40, 0, [4, 3, 2], '這筆錢一年內會用到，所以多放現金與定存，避免剛好在低點賣出。');
   if (st.when === 1) move(20, 1, [4, 3, 2], '這筆錢三年內會用到，所以提高債券比例，降低波動。');
+  if (st.age === 3) move(5, 1, [4, 3, 2], '你可能比較接近退休，虧損後能等待回升的時間較短，所以多放一點債券。');
+  if (st.age === 4) move(10, 1, [4, 3, 2], '這個年紀可能更需要穩定的生活費，所以多放一些債券，降低波動。');
   if (st.fund === 0) move(20, 0, [4, 3, 2], '備用金不到 1 個月，所以先提高現金。');
   if (st.fund === 1) move(10, 0, [4, 3, 2], '備用金還不到 3 個月，所以多留一些現金。');
   if (st.debt === 2) move(15, 0, [4, 3, 2], '負債壓力較大，所以多留現金應付還款。利率高的負債，通常值得先處理。');
@@ -385,16 +389,17 @@ function homeScroll() {
   const st = $('.story'), pa = $('.parade'), rp = $('#rp'), rg = $('#rg'), tr = $('.track'), caps = [...app.querySelectorAll('.caps>div')], pcs = [...app.querySelectorAll('.pc')], len = rp.getTotalLength();
   // 進度點：每個點對應一個捲動位置
   const bs = [...app.querySelectorAll('#dots button')], top = el => el.getBoundingClientRect().top + scrollY;
-  const spots = () => [0, top(st), top(st) + Math.max(0, st.offsetHeight - innerHeight) * .62, top(pa), document.documentElement.scrollHeight - innerHeight];
-  const mark = () => { const t = spots(); let n = 0; t.forEach((y, i) => { if (scrollY >= y - innerHeight * (i === 2 ? .1 : .45)) n = i; }); setDot(bs, n); };
+  const stg = el => el.firstElementChild, off = el => Math.max(0, (innerHeight - stg(el).offsetHeight) / 2), run = el => el.offsetHeight - stg(el).offsetHeight;
+  const spots = () => [0, top(st) - off(st), top(st) - off(st) + Math.max(0, run(st)) * .62, top(pa) - off(pa), document.documentElement.scrollHeight - innerHeight];
+  const mark = () => { const t = spots(); let n = 0; t.forEach((y, i) => { if (scrollY >= y - innerHeight * (i === 2 ? .1 : .25)) n = i; }); setDot(bs, n); };
   bs.forEach((b, i) => b.onclick = () => scrollTo({ top: spots()[i], behavior: CALM ? 'auto' : 'smooth' }));
-  const goto = i => scrollTo({ top: CALM ? top(pcs[i]) - 40 : top(pa) + (pa.offsetHeight - innerHeight) * i / 7, behavior: CALM ? 'auto' : 'smooth' });
+  const goto = i => scrollTo({ top: CALM ? top(pcs[i]) - 40 : top(pa) - off(pa) + run(pa) * i / 7, behavior: CALM ? 'auto' : 'smooth' });
   $('#gal').onclick = () => bs[3].click();
   $('.hive').onclick = e => { const a = e.target.closest('a'); if (a) goto(Math.max(0, Object.keys(TYPES).indexOf(a.dataset.k))); };
   onScroll = mark; mark();
   if (CALM) { rg.setAttribute('transform', 'translate(975 72)'); $('#rb1').setAttribute('opacity', 1); return; }
   rp.style.strokeDasharray = len;
-  const prog = el => { const b = el.getBoundingClientRect(); return clamp(-b.top / (b.height - innerHeight), 0, 1); };
+  const prog = el => { const t = off(el); stg(el).style.setProperty('--top', t + 'px'); return clamp((t - el.getBoundingClientRect().top) / run(el), 0, 1); };
   (onScroll = () => {
     mark();
     const p = prog(st), L = clamp(p * 1.08, 0.01, 1) * len, a = rp.getPointAtLength(L), z = rp.getPointAtLength(Math.max(0, L - 12));
@@ -424,7 +429,7 @@ function home() {
 function status() {
   show(`<div class="quiz"><div class="guide"><p class="say">嗨，我是小六。先讓我了解你現在的狀況，不想回答的可以空著。</p>${mascot('G')}</div>
 <div class="q1"><h2>你目前的<b>狀態</b></h2><div class="sts">${ST.map(([k, t, o]) => `<fieldset><legend>${gloss(t)}</legend><div class="chips">${o.map((x, j) => `<label><input type="radio" name="${k}" value="${j}" ${st[k] === j ? 'checked' : ''}><span>${x}</span></label>`).join('')}</div></fieldset>`).join('')}</div>
-<p class="small mut" style="margin:18px 0">這些回答只用來調整最後的組合示例，不影響你的類型，也不會儲存或傳送。關掉網頁就會消失。</p>
+<p class="small mut" style="margin:28px 0 20px">這些回答只用來調整組合示例和 AI 家教的內容，不影響你的類型。網站不會儲存或傳送，關掉網頁就會消失。</p>
 <div class="row"><button class="btn" id="go">開始 9 個情境</button><button class="link" id="back">回首頁</button></div></div></div>`, '目前狀態');
   app.querySelectorAll('.sts input').forEach(i => { i.onchange = () => st[i.name] = +i.value; i.onclick = () => { if (i.dataset.on) { i.checked = false; delete st[i.name]; } app.querySelectorAll(`[name=${i.name}]`).forEach(o => o.checked ? o.dataset.on = 1 : delete o.dataset.on); }; if (i.checked) i.dataset.on = 1; });
   $('#go').onclick = () => quiz(0); $('#back').onclick = home;
@@ -523,7 +528,7 @@ function result() {
 <section class="sec"><h2>你說的，和<b>你做的</b></h2><div class="two"><div class="gap">${ks.map(k => { const a = pos(say[k]), b = pos(act[k]); return `<div><div class="trk"><i style="left:${a}%"></i><i class="do" style="left:${b}%"></i><em style="${end(a)}">你說的</em><em class="do" style="${end(b)}">你做的</em></div><div class="ends"><span>${AX[k][0]}</span><span>${AX[k][1]}</span></div></div>`; }).join('')}</div>
 <div class="talk">${mascot('G')}<p class="say">${Math.abs(gv) < .4 ? '你說的和做的很接近，代表你滿了解自己的。' : `落差最大的是這一項：實際操作時，你比自己說的更<strong>${AX[gk][gv > 0 ? 1 : 0]}</strong>。`}這一年你出手 ${act.trades} 次。遇到大漲或大跌時，你順著行情追了 ${act.chase} 次，反著做 ${act.con} 次。</p></div></div></section>
 <section class="sec"><h2>這一型的<b>組合示例</b></h2><div class="two" style="align-items:start"><div class="al">${ALN.map(([n, w], i) => al[i] || T.al[i] ? `<div><span>${n === '短線練習' ? term('短線', n) : gloss(n)}</span><u><i style="width:${al[i] / top * 100}%"></i></u><b>${al[i]}%</b><small>${w}${al[i] !== T.al[i] ? `（原本 ${T.al[i]}%）` : ''}</small></div>` : '').join('')}</div>
-<div>${why.length ? `<h3>依你的狀態調整</h3><ul style="margin-bottom:20px">${why.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}<h3>開始之前</h3><p style="margin:8px 0 20px">${st.fund >= 2 ? '你的備用金已經超過 3 個月，先維持住，再談投資比例。' : '先另外留下 3 到 6 個月的生活費，再談投資比例。'}剛才的突發帳單，就是留這筆錢的理由。</p><h3>下一步可以試試</h3><p style="margin-top:8px">${code === 'BQI' && !al[4] ? '先用模擬帳戶練習，等目前狀態更穩定，再劃出一小筆「衝浪基金」。' : T.try}</p><p class="small mut" style="margin-top:20px">這是用固定規則算出的教學示例，沒有考慮你的完整財務狀況，不是投資建議。</p></div></div></section>
+<div>${why.length ? `<h3>依你的狀態調整</h3><ul style="margin-bottom:20px">${why.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}<h3>開始之前</h3><p style="margin:8px 0 20px">${st.age === 0 ? '剛起步時，金額不用大，先養成固定存錢的習慣更重要。' : ''}${st.fund >= 2 ? '你的備用金已經超過 3 個月，先維持住，再談投資比例。' : '先另外留下 3 到 6 個月的生活費，再談投資比例。'}剛才的突發帳單，就是留這筆錢的理由。</p><h3>下一步可以試試</h3><p style="margin-top:8px">${code === 'BQI' && !al[4] ? '先用模擬帳戶練習，等目前狀態更穩定，再劃出一小筆「衝浪基金」。' : T.try}</p><p class="small mut" style="margin-top:20px">這是用固定規則算出的教學示例，沒有考慮你的完整財務狀況，不是投資建議。</p></div></div></section>
 <section class="sec star"><h2>和你相似的是${T.who}</h2><p>${gloss(T.w)}</p><div class="two"><div><h3>相似的地方</h3><p>${gloss(T.same)}</p></div><div><h3>不一樣的地方</h3><p>${gloss(T.diff)}</p></div></div></section>
 <section class="sec"><h2>你的強項和<b>盲點</b></h2><div class="two" style="align-items:start"><div><h3>強項</h3><ul>${T.good.map(x => `<li>${gloss(x)}</li>`).join('')}</ul></div><div><h3>盲點</h3><ul>${T.bad.map(x => `<li>${gloss(x)}</li>`).join('')}</ul></div></div></section>
 <section class="sec"><h2>你的投資<b>夥伴</b></h2><div class="pals">${pal(near, '最接近', `你在「${['風險偏好', '持有時間', '決策方式'][weak]}」上最接近中間，再偏一點就會變成這一型。`)}${pal(opp, '最互補', `三個面向都和你相反。這一型的強項是「${TYPES[opp].good[0]}」，可以和你互相提醒。`)}</div></section>

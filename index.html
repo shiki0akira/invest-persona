@@ -374,9 +374,25 @@ function setSteps(tab) {
 const dotNav = (names, label) => `<nav id="dots" aria-label="${label}">${names.map(t => `<button aria-label="${t}"><i></i><span>${t}</span></button>`).join('')}</nav>`;
 function closeTip() { $('#tip').hidden = true; document.querySelectorAll('.term[aria-expanded=true]').forEach(b => b.setAttribute('aria-expanded', 'false')); }
 const setDot = (bs, n) => bs.forEach((b, i) => { b.classList.toggle('on', i === n); i === n ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); });
+// 瀏覽器上一頁／下一頁：每個畫面一筆紀錄，12 個月的模擬合成一筆。只記畫面編號，不記答案
+let popping = false;
+const order = t => ({ 首頁: 0, 目前狀態: 1, 準備: 11, 結算: 12, 年度帳單: 13, 結果: 14 })[t] ?? (t.startsWith('情境') ? 1 + parseInt(t.slice(3)) : 12);
+const goBack = k => history.go(k - history.state.k);
+function restore(k) {
+  document.querySelector('#veil')?.remove(); document.querySelector('.conf')?.remove(); $('#leave').close(); busy = false;
+  const done = ans.filter(a => a !== undefined).length, lost = k > 1 && k < 12 ? done < k - 2 : k >= 12 && (!sim || done < 9 || (k > 12 && sim.m < 12));
+  popping = true;
+  try {
+    if (!k || lost) { history.replaceState({ k: 0 }, ''); home(); }
+    else if (k === 1) status(); else if (k < 11) quiz(k - 2); else if (k === 11) brief(); else if (k === 12) month(); else if (k === 13) ledger();
+    else { res = evaluate(ans, sim); result(); }
+  } finally { popping = false; }
+  scrollTo(0, 0);
+}
 function show(html, tab, keep) {
   onScroll = null;
   app.innerHTML = html; setSteps(tab); closeTip();
+  if (!popping && history.state.k !== order(tab)) history.pushState({ k: order(tab) }, '');
   if (!keep) { scrollTo(0, 0); const h = app.querySelector('h1,h2'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
 }
 const CALM = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -426,7 +442,7 @@ function home() {
 <section class="end">${mascot('G')}<div><h2>準備好<b>認識自己</b>了嗎</h2><div class="steps"><div><strong>9</strong><span>個生活情境，說說你會怎麼選</span></div><div><strong>12</strong><span>個月的行情和帳單，看你實際怎麼做</span></div><div><strong>1</strong><span>張專屬限動卡，帶走你的投資角色</span></div><div><strong>AI</strong><span>家教提示詞，用你的紀錄繼續學投資</span></div></div><button class="btn" id="go2">開始測驗</button></div></section>
 <p class="note"><strong>使用前請先了解</strong><br>本網站是課堂作品，行情和帳單都是虛構的。題目參考公開風險問卷的題型自行編寫，沒有經過正式驗證，不能代替金融機構的風險評估。結果和組合示例僅供學習和娛樂，不是投資建議，也不保證任何報酬。實際投資可能虧損，請依自己的狀況判斷，需要時諮詢合格的專業人員。</p>`, '首頁');
   homeScroll();
-  $('#go').onclick = $('#go2').onclick = () => { ans = []; res = null; status(); };
+  $('#go').onclick = $('#go2').onclick = () => { ans = []; res = sim = null; status(); };
 }
 function status() {
   show(`<div class="quiz"><div class="guide"><p class="say">嗨，我是小六。先讓我了解你現在的狀況，不想回答的可以空著。</p>${mascot('G')}</div>
@@ -434,7 +450,7 @@ function status() {
 <p class="small mut" style="margin:28px 0 20px">這些回答只用來調整組合示例和 AI 家教的內容，不影響你的類型。網站不會儲存或傳送，關掉網頁就會消失。</p>
 <div class="row"><button class="btn" id="go">開始 9 個情境</button><button class="link" id="back">回首頁</button></div></div></div>`, '目前狀態');
   app.querySelectorAll('.sts input').forEach(i => { i.onchange = () => st[i.name] = +i.value; i.onclick = () => { if (i.dataset.on) { i.checked = false; delete st[i.name]; } app.querySelectorAll(`[name=${i.name}]`).forEach(o => o.checked ? o.dataset.on = 1 : delete o.dataset.on); }; if (i.checked) i.dataset.on = 1; });
-  $('#go').onclick = () => quiz(0); $('#back').onclick = home;
+  $('#go').onclick = () => quiz(0); $('#back').onclick = () => goBack(0);
 }
 function quiz(i) {
   const [, q, o, g] = QS[i];
@@ -445,15 +461,15 @@ ${termsIn(q + o.map(x => x[0]).join()).length ? `<p class="ask">看不懂可以�
   app.querySelectorAll('.opts button').forEach(b => b.onclick = () => { if (busy) return; ans[i] = +b.dataset.j;
     app.querySelectorAll('.opts button').forEach(o => o.classList.toggle('sel', o === b)); busy = true;
     setTimeout(() => { busy = false; if (app.contains(b)) i < 8 ? quiz(i + 1) : brief(); }, CALM ? 0 : 260); });
-  $('#back').onclick = () => i ? quiz(i - 1) : status();
+  $('#back').onclick = () => goBack(i + 1);
 }
 function brief() {
   show(`<div class="quiz"><div class="guide"><p class="say">說完了，接下來看你怎麼做。</p>${mascot('G')}</div><div><h2>第二階段：過完<b>這一年</b></h2>
 <div class="panel" style="margin:24px 0"><dl><dt>開局現金</dt><dd>50,000 元</dd><dt>開局股票</dt><dd>50,000 元</dd><dt>每月薪水</dt><dd>＋23,000 元</dd><dt>每月生活費</dt><dd>－17,500 元</dd></dl></div>
 <p>每個月看完行情，決定買進、不動或賣出，每次最多 25,000 元。這一年還會有突發帳單，<strong>現金不夠時，系統會直接賣掉你的股票來付。</strong></p>
-<p class="small mut" style="margin:12px 0 24px">每個人的起點都相同，和剛才填的狀態無關。行情為虛構，不計手續費和稅。紅色代表上漲，綠色代表下跌。</p><div class="row"><button class="btn" id="go">開始第 1 個月</button><button class="link" id="back">回上一題</button></div></div></div>`, '準備');
-  $('#go').onclick = () => { sim = newSim(Math.floor(Math.random() * SC.length)); sim.news = {}; month(); };
-  $('#back').onclick = () => quiz(8);
+<p class="small mut" style="margin:12px 0 24px">每個人的起點都相同，和剛才填的狀態無關。行情為虛構，不計手續費和稅。紅色代表上漲，綠色代表下跌。</p><div class="row"><button class="btn" id="go">${!sim ? '開始第 1 個月' : sim.m < 12 ? `繼續第 ${sim.m + 1} 個月` : '繼續看結算'}</button><button class="link" id="back">回上一題</button></div></div></div>`, '準備');
+  $('#go').onclick = () => { if (!sim) { sim = newSim(Math.floor(Math.random() * SC.length)); sim.news = {}; } month(); };
+  $('#back').onclick = () => goBack(10);
 }
 function chart(s) {
   const el = $('#chart'); if (!el) return; const W = el.clientWidth, H = el.clientHeight, p = [...PRE.slice(0, 3), ...s.price], N = 15;
@@ -475,7 +491,8 @@ function count(el, a, b) {
 }
 function month() {
   const s = sim, m = s.m, r = m ? SC[s.sc].r[m - 1] : 5, key = r <= -8 ? 'crash' : r < -2 ? 'drop' : r <= 2 ? 'flat' : r < 8 ? 'rise' : 'boom';
-  const cnt = s.news[key] = (s.news[key] ?? -1) + 1, head = NEWS[key][cnt % 3], L = s.last, done = m === 12, w = Math.round(s.stock / net(s) * 100);
+  const cnt = s.shown === m ? s.news[key] : s.news[key] = (s.news[key] ?? -1) + 1, head = NEWS[key][cnt % 3], L = s.last, done = m === 12, w = Math.round(s.stock / net(s) * 100);
+  s.shown = m;
   const bill = L?.ev ? `<div class="bill" role="status"><strong>突發帳單：${L.ev.t}</strong><br>${L.ev.x}。${L.sold ? `現金不夠，系統賣掉 ${fmt(L.sold)} 元股票來付。` : '你的現金剛好派上用場。'}</div>` : L?.sold ? `<div class="bill" role="status">現金不夠付生活費，系統賣掉 ${fmt(L.sold)} 元股票。</div>` : '';
   show(`<div class="simtop"><h2>${done ? '一年<b>結束了</b>' : `第 ${m + 1} 個月，<b>你決定</b>`}</h2><p class="months">上個月股價 <span class="${r >= 0 ? 'up' : 'down'}">${sgn(r)}%</span></p></div>
 <div class="sim"><div class="panel"><svg id="chart" role="img" aria-label="股價走勢，目前 ${s.price.at(-1).toFixed(0)}，開局 100"></svg><div class="talk ${key}">${mascot('G')}<p class="say">${gloss(head)}。${done ? '來看看這一年的結果。' : '你打算？'}</p></div>${bill}</div>
@@ -501,8 +518,9 @@ function reveal() {
   const v = document.createElement('div'), ks = Object.keys(TYPES); v.id = 'veil'; v.setAttribute('role', 'status');
   v.innerHTML = `<div style="display:grid"><svg class="hx" style="grid-area:1/1" viewBox="-160 -160 320 320"><defs>${IRIDEF('ve')}</defs><polygon points="${hexPts(0, 0, 150)}" fill="#fff" stroke="url(#ve)" stroke-width="6" stroke-linejoin="round"/></svg><div id="vm" style="grid-area:1/1;padding:45px"></div></div>小六正在比對你的答案`;
   document.body.append(v); $('#go').disabled = true;
-  ks.push(res.code); ks.forEach((k, i) => setTimeout(() => { $('#vm').innerHTML = mascot(k, 'style="width:210px;height:210px"').replace(/ style="--d[^"]*"/, ''); }, i * 190));
+  ks.push(res.code); ks.forEach((k, i) => setTimeout(() => { if (v.isConnected) $('#vm').innerHTML = mascot(k, 'style="width:210px;height:210px"').replace(/ style="--d[^"]*"/, ''); }, i * 190));
   setTimeout(() => {
+    if (!v.isConnected) return;
     result(); v.remove(); const c = document.createElement('div'); c.className = 'conf'; c.setAttribute('aria-hidden', 'true');
     c.innerHTML = Array.from({ length: 46 }, (_, i) => { const a = Math.random() * 6.28, r = 180 + Math.random() * 520; return `<i style="--s:${10 + Math.random() * 20}px;--c:${[...IRI.map(q => q[1]), '#1a44ee'][i % 6]};--x:${(Math.cos(a) * r).toFixed(0)}px;--y:${(Math.sin(a) * r * .7 + 260).toFixed(0)}px;--r:${(Math.random() * 720 - 360).toFixed(0)}deg"></i>`; }).join('');
     document.body.append(c); setTimeout(() => c.remove(), 2100);
@@ -563,7 +581,7 @@ ${Object.keys(st).length ? '<label class="chk"><input type="checkbox" id="wst" c
   $('#tocard').onclick = () => $('#card').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
   $('#dl').onclick = async () => { clearTimeout(timer); await draw(); const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; a.click(); $('#msg').textContent = '圖片已開始下載。'; };
   $('#sh').onclick = () => navigator.share({ files: [file], text: `我是${T.n}，你是哪一型投資人？` }).catch(() => {});
-  $('#again').onclick = home;
+  $('#again').onclick = () => goBack(0);
 }
 
 /* ---------- AI 家教 ---------- */
@@ -687,6 +705,8 @@ $('#brand').onclick = () => {
   $('#lp').textContent = where === '結果' ? '這次的結果不會保留。想留下來的話，可以先下載限動卡。' : '測驗還沒做完，回首頁後要從頭開始。'; $('#leave').showModal();
 };
 $('#stay').onclick = () => $('#leave').close();
-$('#exit').onclick = () => { $('#leave').close(); home(); };
+$('#exit').onclick = () => { $('#leave').close(); goBack(0); };
+history.scrollRestoration = 'manual'; history.replaceState({ k: 0 }, '');
+addEventListener('popstate', e => restore(e.state?.k ?? 0));
 home();
 </script></body></html>

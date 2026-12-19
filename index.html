@@ -35,6 +35,12 @@ dialog{border:2px solid transparent;border-radius:14px;padding:28px;max-width:mi
 .opts i{flex:none;width:34px;height:30px;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:14px;background:#eceef4;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}.opts button.sel i{background:var(--blue);color:#fff}
 fieldset{border:0;margin:0;padding:0}legend{padding:0;font-weight:700;margin-bottom:8px}.sts{display:grid;gap:10px;margin-top:16px}.sts legend{margin-bottom:5px}.chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{position:relative;cursor:pointer}.chips input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
 .chips span{display:block;padding:9px 18px;min-height:44px;border-radius:8px;border:2px solid transparent;background:#fff;box-shadow:0 3px 10px #1b23500d;font-size:15px;transition:transform .15s}.chips label:hover span{background:linear-gradient(#fff,#fff) padding-box,var(--iri) border-box}.chips input:checked+span{background:linear-gradient(var(--blue),var(--blue)) padding-box,var(--iri) border-box;color:#fff;font-weight:700;transform:scale(1.03)}.chips input:focus-visible+span{outline:3px solid var(--blue);outline-offset:3px}
+.term{display:inline;background:none;border:0;padding:0 1px;margin:0;font:inherit;color:inherit;line-height:inherit;text-decoration:underline dotted 2px;text-underline-offset:5px;text-decoration-color:#8d9cf0}.star .term{text-decoration-color:#fff}.term:hover,.term[aria-expanded=true]{background:#1a44ee1f;border-radius:4px}.star .term:hover,.star .term[aria-expanded=true]{background:#ffffff33}
+.ask{font-size:14px;color:var(--mut);margin-top:4px}.ask .term{margin-left:10px;color:var(--ink);padding:6px 1px}
+#tip{position:absolute;z-index:7;width:min(340px,calc(100vw - 32px));display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;padding:14px 16px;border:2px solid transparent;border-radius:12px;background:linear-gradient(#fff,#fff) padding-box,var(--iri) border-box;box-shadow:0 16px 40px #1b235033;font-size:15px;line-height:1.6}#tip[hidden]{display:none}#tip svg{width:52px;height:52px}#tip strong{display:block;color:var(--blue)}
+.pick{display:grid;gap:10px;margin:18px 0}.pick label{position:relative;cursor:pointer;display:block}.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}.pick span{display:block;padding:12px 18px;border-radius:10px;border:2px solid transparent;background:#fff;box-shadow:0 3px 10px #1b23500d}.pick small{display:block;font-size:14px;color:var(--mut)}.pick label:hover span{background:linear-gradient(#fff,#fff) padding-box,var(--iri) border-box}.pick input:checked+span{border-color:var(--blue);background:#eef1ff}.pick input:focus-visible+span{outline:3px solid var(--blue);outline-offset:3px}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}.chk input{width:20px;height:20px;accent-color:var(--blue);flex:none}
+#pv{margin:0;height:440px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.7 "Noto Sans TC","Microsoft JhengHei",sans-serif;background:#fff;border-radius:12px;padding:18px 20px;box-shadow:0 10px 30px #1b23500f}.ais a{color:var(--blue);font-weight:700;display:inline-block;padding:8px 14px 8px 0;text-underline-offset:4px}
 .link{background:none;border:0;padding:10px 0;min-height:44px;color:var(--mut);text-decoration:underline;text-underline-offset:4px}
 .simtop{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
 .sim{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:20px}.panel{background:#fff;border-radius:12px;padding:20px;box-shadow:0 10px 30px #1b23500f}
@@ -103,6 +109,7 @@ ul{margin:10px 0 0;padding-left:1.2em}li{margin:6px 0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <div id="slide"><button id="brand" title="回首頁"><span id="logo"></span>投資人格</button><ol id="steps" aria-label="測驗進度"></ol><main id="app"></main></div>
+<div id="tip" role="status" hidden></div>
 <dialog id="leave" aria-labelledby="lh"><h2 id="lh">要回首頁嗎？</h2><p id="lp"></p><div class="row"><button class="btn" id="stay">留在這裡</button><button class="btn alt" id="exit">回首頁</button></div></dialog>
 <script>
 // 8 隻吉祥物＋帶領者小六。共用：幾何身體、彩虹邊框、深色細線手腳、藍色道具
@@ -257,6 +264,41 @@ const ST = [
   ['debt', '目前的負債壓力', ['沒有負債', '有，負擔得來', '有，常覺得吃力']]
 ];
 
+// 名詞解釋：畫面上第一次出現時可以點
+const GL = {
+  股票: '一家公司的一小部分。公司被看好時價格可能上漲，反過來也可能下跌。',
+  個股: '單一公司的股票。只押一家公司，漲跌通常比整個市場更劇烈。',
+  債券: '把錢借給政府或公司，對方付利息、到期還本金。通常比股票穩定，但價格仍會變動，對方也可能還不出錢。',
+  指數型基金: '一次買進一籃子股票，跟著整個市場走。不用自己挑公司，但市場下跌時也會一起跌。',
+  現金與定存: '隨時能用，或存滿一段時間領利息的錢。幾乎不會虧損，但成長很慢。',
+  短線: '買進後幾天到幾個月就賣出，想賺短期價差。需要常看盤，手續費和稅也會累積。',
+  長線: '買進後放好幾年，靠時間和公司成長累積報酬，中間的漲跌先不管。',
+  淨資產: '你擁有的全部，減掉欠別人的錢。這個模擬沒有借錢，所以就是現金加股票。',
+  投資損益: '投資賺到或賠掉的金額，不包含薪水和生活費。',
+  備用金: '專門應付生病、失業、東西壞掉的錢，不拿去投資。常見的建議是 3 到 6 個月生活費。',
+  追高殺低: '看到大漲才追著買，看到大跌就嚇得賣。結果常常買在貴的時候、賣在便宜的時候。',
+  逆勢: '和多數人反著做，例如大跌時買進。可能買得便宜，也可能繼續跌。',
+  停損: '虧損到事先設定的程度就賣出，避免越賠越多。',
+  財報: '公司定期公布的成績單，看得出賺多少錢、欠多少債。',
+  通膨: '東西越來越貴，同樣的錢能買到的越來越少。',
+  波動: '價格上下起伏的程度。波動越大，短時間內賺或賠的幅度都可能越大。',
+  部位: '你在某項投資上放了多少錢。',
+  標的: '你要買的那項投資，例如某檔股票或某檔基金。',
+  成長股: '市場期待未來賺更多錢的公司股票。期待越高，失望時也可能跌越多。',
+  市場週期: '市場在樂觀上漲和悲觀下跌之間反覆循環，但沒有固定時間表。',
+  反身性: '投資人的想法會影響價格，價格又回頭影響大家的想法，兩者互相推動。',
+  宏觀交易: '根據利率、匯率、各國經濟這類大方向做投資決定。',
+  交易成本: '每次買賣都要付的手續費和稅。次數越多，付得越多。',
+  賣超: '賣出的金額比買進多。「外資賣超」是指國外的大型投資機構賣得比買得多。',
+  回檔: '上漲一段時間後，價格往下修正。',
+  成交量: '一段時間內買賣了多少股票。量少代表大家比較觀望。',
+  利率: '借錢的價格。利率上升時，公司借錢變貴，股價常會受到壓力。'
+};
+const GKEYS = Object.keys(GL).sort((a, b) => b.length - a.length), GRE = new RegExp(GKEYS.join('|'), 'g');
+const term = (k, label = k) => `<button type="button" class="term" data-t="${k}" aria-expanded="false">${label}</button>`;
+const gloss = text => { const seen = {}; return text.replace(GRE, k => seen[k] ? k : (seen[k] = 1, term(k))); };   // 只用在純文字
+const termsIn = text => [...new Set(text.match(GRE) || [])];
+
 /* ---------- 計算 ---------- */
 // 依狀態把短線、個股、指數的比例移到較穩定的資產，總和維持 100
 function adjust(al, st) {
@@ -274,7 +316,7 @@ function adjust(al, st) {
 const clamp = (v, a = -1, b = 1) => Math.min(b, Math.max(a, v));
 const fmt = n => (Math.round(n) < 0 ? '－' : '') + Math.abs(Math.round(n)).toLocaleString('en-US');
 const sgn = n => (Math.round(n) > 0 ? '＋' : '') + fmt(n);
-const newSim = sc => ({ sc, m: 0, price: [100], cash: START / 2, stock: START / 2, flow: 0, acts: [], exp: [], buf: [], forced: 0, last: null });
+const newSim = sc => ({ sc, m: 0, price: [100], cash: START / 2, stock: START / 2, flow: 0, acts: [], log: [], exp: [], buf: [], forced: 0, last: null });
 function step(s, act) {              // act：1 買進、0 不動、-1 賣出
   const x = act > 0 ? Math.min(STEP, Math.max(0, s.cash)) : act < 0 ? -Math.min(STEP, s.stock) : 0;
   s.cash -= x; s.stock += x; s.acts.push(act); s.exp.push(s.stock / (s.stock + s.cash));
@@ -283,7 +325,7 @@ function step(s, act) {              // act：1 買進、0 不動、-1 賣出
   const f = (ev ? ev.pay - ev.cost : PAY) - LIVE; s.cash += f; s.flow += f;
   let sold = 0;
   if (s.cash < 0) { sold = Math.min(s.stock, -s.cash); s.stock -= sold; s.cash += sold; s.forced++; }
-  s.buf.push(s.cash / LIVE); s.last = { ev, sold, r }; s.m++;
+  s.buf.push(s.cash / LIVE); s.last = { ev, sold, r }; s.log.push({ x, r, ev, sold, net: s.cash + s.stock }); s.m++;
   return s;
 }
 const net = s => s.cash + s.stock, pnl = s => net(s) - START - s.flow;
@@ -325,10 +367,11 @@ function setSteps(tab) {
   $('#steps').innerHTML = ['狀態', '情境', '模擬', '結果'].map((t, i) => `<li class="${i < n ? 'done' : i === n ? 'on' : ''}" ${i === n ? 'aria-current="step"' : ''}><i></i><span>${t}</span>${i === n && count ? `<em>${count[0]}</em>` : ''}</li>`).join('');
 }
 const dotNav = (names, label) => `<nav id="dots" aria-label="${label}">${names.map(t => `<button aria-label="${t}"><i></i><span>${t}</span></button>`).join('')}</nav>`;
+function closeTip() { $('#tip').hidden = true; document.querySelectorAll('.term[aria-expanded=true]').forEach(b => b.setAttribute('aria-expanded', 'false')); }
 const setDot = (bs, n) => bs.forEach((b, i) => { b.classList.toggle('on', i === n); i === n ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); });
 function show(html, tab, keep) {
   onScroll = null;
-  app.innerHTML = html; setSteps(tab);
+  app.innerHTML = html; setSteps(tab); closeTip();
   if (!keep) { scrollTo(0, 0); const h = app.querySelector('h1,h2'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
 }
 const CALM = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -374,13 +417,13 @@ function home() {
 <section class="story"><div class="stage"><div class="caps">${STORY.map(([a, b], i) => `<div class="${i ? '' : 'on'}"><h2>${a}</h2><p>${b}</p></div>`).join('')}</div>
 <svg class="road" viewBox="0 0 1000 430" aria-hidden="true"><defs>${IRIDEF('rd')}</defs><path d="M0 400H1000" stroke="#d5d5da" stroke-width="2"/><path d="${ROAD}" fill="none" stroke="#dcdfe8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path id="rp" d="${ROAD}" fill="none" stroke="#1a44ee" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><g id="rb1" opacity="0"><rect x="600" y="60" width="190" height="104" rx="12" fill="${INK}" stroke="url(#rd)" stroke-width="5"/><text x="622" y="102" font-size="22" font-weight="700" fill="#fff">突發帳單</text><text x="622" y="140" font-size="28" font-weight="800" fill="#ffb3dc">－47,700</text></g><g id="rg">${at(mascot('G'), 0, -62, 140)}</g></svg></div></section>
 <section class="parade"><div class="stage"><h2>哪一個角色<b>最像你</b></h2><div class="mask"><div class="track">${Object.entries(TYPES).map(([k, T], i) => `<div class="pc"><svg viewBox="-260 -235 520 470"><defs>${IRIDEF('p' + i)}</defs><polygon points="${hexPts(0, 0, 252)}" fill="#fff" stroke="url(#p${i})" stroke-width="5" stroke-linejoin="round"/>${at(mascot(k), 0, 0, 380)}</svg><h3>${T.n}</h3><p class="mut">${T.t.join('、')}</p><p>${T.s}</p></div>`).join('')}</div></div></div></section>
-<section class="end">${mascot('G')}<div><h2>準備好<b>認識自己</b>了嗎</h2><div class="steps"><div><strong>9</strong><span>個生活情境，說說你會怎麼選</span></div><div><strong>12</strong><span>個月的行情和帳單，看你實際怎麼做</span></div><div><strong>1</strong><span>張專屬限動卡，帶走你的投資角色</span></div></div><button class="btn" id="go2">開始測驗</button></div></section>`, '首頁');
+<section class="end">${mascot('G')}<div><h2>準備好<b>認識自己</b>了嗎</h2><div class="steps"><div><strong>9</strong><span>個生活情境，說說你會怎麼選</span></div><div><strong>12</strong><span>個月的行情和帳單，看你實際怎麼做</span></div><div><strong>1</strong><span>張專屬限動卡，帶走你的投資角色</span></div><div><strong>AI</strong><span>家教提示詞，用你的紀錄繼續學投資</span></div></div><button class="btn" id="go2">開始測驗</button></div></section>`, '首頁');
   homeScroll();
   $('#go').onclick = $('#go2').onclick = () => { ans = []; res = null; status(); };
 }
 function status() {
   show(`<div class="quiz"><div class="guide"><p class="say">嗨，我是小六。先讓我了解你現在的狀況，不想回答的可以空著。</p>${mascot('G')}</div>
-<div class="q1"><h2>你目前的<b>狀態</b></h2><div class="sts">${ST.map(([k, t, o]) => `<fieldset><legend>${t}</legend><div class="chips">${o.map((x, j) => `<label><input type="radio" name="${k}" value="${j}" ${st[k] === j ? 'checked' : ''}><span>${x}</span></label>`).join('')}</div></fieldset>`).join('')}</div>
+<div class="q1"><h2>你目前的<b>狀態</b></h2><div class="sts">${ST.map(([k, t, o]) => `<fieldset><legend>${gloss(t)}</legend><div class="chips">${o.map((x, j) => `<label><input type="radio" name="${k}" value="${j}" ${st[k] === j ? 'checked' : ''}><span>${x}</span></label>`).join('')}</div></fieldset>`).join('')}</div>
 <p class="small mut" style="margin:18px 0">這些回答只用來調整最後的組合示例，不影響你的類型，也不會儲存或傳送。關掉網頁就會消失。</p>
 <div class="row"><button class="btn" id="go">開始 9 個情境</button><button class="link" id="back">回首頁</button></div></div></div>`, '目前狀態');
   app.querySelectorAll('.sts input').forEach(i => { i.onchange = () => st[i.name] = +i.value; i.onclick = () => { if (i.dataset.on) { i.checked = false; delete st[i.name]; } app.querySelectorAll(`[name=${i.name}]`).forEach(o => o.checked ? o.dataset.on = 1 : delete o.dataset.on); }; if (i.checked) i.dataset.on = 1; });
@@ -391,7 +434,7 @@ function quiz(i) {
   show(`<div class="quiz"><div class="guide"><p class="say">${g}</p>${mascot('G')}</div>
 <div class="q1"><div class="dots" role="img" aria-label="第 ${i + 1} 題，共 9 題">${QS.map((_, j) => `<i class="${j <= i ? 'on' : ''}"></i>`).join('')}</div><h2>${q}</h2>
 <div class="opts">${o.map((x, j) => `<button data-j="${j}" style="--i:${j}" class="${ans[i] === j ? 'sel' : ''}"><i>${'ABCD'[j]}</i><span>${x[0]}</span></button>`).join('')}</div>
-<button class="link" id="back">${i ? '回上一題' : '回目前狀態'}</button></div></div>`, `情境 ${i + 1} / 9`);
+${termsIn(q + o.map(x => x[0]).join()).length ? `<p class="ask">看不懂可以點：${termsIn(q + o.map(x => x[0]).join()).map(k => term(k)).join('')}</p>` : ''}<button class="link" id="back">${i ? '回上一題' : '回目前狀態'}</button></div></div>`, `情境 ${i + 1} / 9`);
   app.querySelectorAll('.opts button').forEach(b => b.onclick = () => { if (busy) return; ans[i] = +b.dataset.j;
     app.querySelectorAll('.opts button').forEach(o => o.classList.toggle('sel', o === b)); busy = true;
     setTimeout(() => { busy = false; if (app.contains(b)) i < 8 ? quiz(i + 1) : brief(); }, CALM ? 0 : 260); });
@@ -428,8 +471,8 @@ function month() {
   const cnt = s.news[key] = (s.news[key] ?? -1) + 1, head = NEWS[key][cnt % 3], L = s.last, done = m === 12, w = Math.round(s.stock / net(s) * 100);
   const bill = L?.ev ? `<div class="bill" role="status"><strong>突發帳單：${L.ev.t}</strong><br>${L.ev.x}。${L.sold ? `現金不夠，系統賣掉 ${fmt(L.sold)} 元股票來付。` : '你的現金剛好派上用場。'}</div>` : L?.sold ? `<div class="bill" role="status">現金不夠付生活費，系統賣掉 ${fmt(L.sold)} 元股票。</div>` : '';
   show(`<div class="simtop"><h2>${done ? '一年<b>結束了</b>' : `第 ${m + 1} 個月，<b>你決定</b>`}</h2><p class="months">上個月股價 <span class="${r >= 0 ? 'up' : 'down'}">${sgn(r)}%</span></p></div>
-<div class="sim"><div class="panel"><svg id="chart" role="img" aria-label="股價走勢，目前 ${s.price.at(-1).toFixed(0)}，開局 100"></svg><div class="talk ${key}">${mascot('G')}<p class="say">${head}。${done ? '來看看這一年的結果。' : '你打算？'}</p></div>${bill}</div>
-<div class="panel"><p class="mut small">目前淨資產</p><p class="net">${fmt(net(s))}</p><dl><dt>股票</dt><dd>${fmt(s.stock)}</dd><dt>現金</dt><dd>${fmt(s.cash)}</dd><dt>現金可撐</dt><dd>${(s.cash / LIVE).toFixed(1)} 個月</dd></dl>
+<div class="sim"><div class="panel"><svg id="chart" role="img" aria-label="股價走勢，目前 ${s.price.at(-1).toFixed(0)}，開局 100"></svg><div class="talk ${key}">${mascot('G')}<p class="say">${gloss(head)}。${done ? '來看看這一年的結果。' : '你打算？'}</p></div>${bill}</div>
+<div class="panel"><p class="mut small">目前${term('淨資產')}</p><p class="net">${fmt(net(s))}</p><dl><dt>${term('股票')}</dt><dd>${fmt(s.stock)}</dd><dt>現金</dt><dd>${fmt(s.cash)}</dd><dt>${term('備用金', '現金可撐')}</dt><dd>${(s.cash / LIVE).toFixed(1)} 個月</dd></dl>
 <div class="mix" aria-hidden="true"><i style="width:${w}%"></i></div><p class="small mut">股票占 ${w}%</p></div>
 ${done ? '<div class="acts"><button class="btn" id="go">看年度帳單</button></div>' : `<div class="acts"><button class="btn alt" data-a="-1" ${s.stock < 1 ? 'disabled' : ''}>賣出<span>${fmt(Math.min(STEP, s.stock))} 元</span></button><button class="btn alt" data-a="0">不動<span>維持現況</span></button><button class="btn alt" data-a="1" ${s.cash < 1 ? 'disabled' : ''}>買進<span>${fmt(Math.min(STEP, s.cash))} 元</span></button></div>`}</div>`, done ? '結算' : `第 ${m + 1} / 12 月`, m > 0);
   chart(s); if (m) count($('.net'), s.prev, net(s)); s.prev = net(s);
@@ -441,7 +484,7 @@ function ledger() {
   const t = P > 0 && N < START ? '投資賺錢，錢卻<b>變少了</b>' : P < 0 && N > START ? '投資賠錢，薪水<b>救了你</b>' : N >= START ? '這一年，你<b>存下來了</b>' : '投資和帳單，都讓你<b>縮水了</b>', d = N - net(h);
   show(`<h2>${t}</h2><div class="wf">
 <div style="--i:0"><span>開局</span>${bar(0, START)}<strong>${fmt(START)}</strong></div><div style="--i:1"><span>薪水減帳單</span>${bar(START, START + s.flow, 'background:#1c2530')}<strong>${sgn(s.flow)}</strong></div>
-<div style="--i:2"><span>投資損益</span>${bar(START + s.flow, N, `background:var(--${P >= 0 ? 'up' : 'down'})`)}<strong class="${P >= 0 ? 'up' : 'down'}">${sgn(P)}</strong></div><div style="--i:3"><span>年底淨資產</span>${bar(0, N)}<strong>${fmt(N)}</strong></div></div>
+<div style="--i:2"><span>${term('投資損益')}</span>${bar(START + s.flow, N, `background:var(--${P >= 0 ? 'up' : 'down'})`)}<strong class="${P >= 0 ? 'up' : 'down'}">${sgn(P)}</strong></div><div style="--i:3"><span>${term('淨資產', '年底淨資產')}</span>${bar(0, N)}<strong>${fmt(N)}</strong></div></div>
 <div class="talk" style="max-width:760px">${mascot('G')}<p class="say">${s.forced ? `有 ${s.forced} 次因為現金不夠，被迫賣掉股票。` : '你每次都用現金付清帳單，沒有被迫賣股票。'}${s.acts.every(a => !a) ? '你整年都沒有動作。' : `如果這一年都不動，年底會是 ${fmt(net(h))} 元，${Math.abs(d) < 1 ? '和你一樣。' : `你${d > 0 ? '多' : '少'}了 ${fmt(Math.abs(d))} 元。`}`}</p></div>
 <div class="row" style="margin-top:28px"><button class="btn" id="go">揭曉我的類型</button></div>`, '年度帳單');
   $('#go').onclick = () => { res = evaluate(ans, sim); reveal(); };
@@ -474,17 +517,26 @@ function result() {
   const weak = ks.reduce((a, k, i) => Math.abs(fin[k]) < Math.abs(fin[ks[a]]) ? i : a, 0), near = flip(code, weak), opp = flip(code, -1);
   const gk = ks.reduce((a, k) => Math.abs(say[k] - act[k]) > Math.abs(say[a] - act[a]) ? k : a), gv = act[gk] - say[gk], pos = v => 4 + (v + 1) * 46, end = v => `left:${v}%;` + (v < 22 ? 'transform:translateX(-11px)' : v > 78 ? 'transform:translateX(calc(-100% + 11px))' : '');
   const pal = (k, h, x) => `<div class="pal">${mascot(k)}<div><h3>${h}：${TYPES[k].n}</h3><p>${x}</p></div></div>`;
-  show(`${dotNav(['我的角色', '六角指數', '說的和做的', '組合示例', '相似投資人', '強項和盲點', '投資夥伴', '全部角色', '限動卡'], '結果段落')}<div class="hero"><svg viewBox="-260 -230 520 460" aria-hidden="true"><defs>${IRIDEF('he')}</defs><polygon points="${hexPts(0, 0, 254)}" fill="#fff" stroke="url(#he)" stroke-width="5" stroke-linejoin="round"/>${at(mascot(code), 0, 0, 390)}</svg>
-<div><p class="mut">你是</p><h1>${T.n.slice(0, -1)}<b>${T.n.slice(-1)}</b></h1><div class="traits">${T.t.map(x => `<span>${x}</span>`).join('')}</div><h3 style="font-size:21px;margin-bottom:10px">${T.s}</h3><p>${T.d}</p><div class="row" style="margin-top:24px"><button class="btn" id="tocard">拿我的限動卡</button></div></div></div>
-<section class="sec"><h2>你的六角<b>指數</b></h2><div class="two">${radar(idx)}<div class="idx">${idx.map(x => `<div><strong>${x[0]}　${x[1]}</strong><span class="mut">${x[2]}</span></div>`).join('')}</div></div></section>
+  show(`${dotNav(['我的角色', '六角指數', '說的和做的', '組合示例', '相似投資人', '強項和盲點', '投資夥伴', '全部角色', 'AI 家教', '限動卡'], '結果段落')}<div class="hero"><svg viewBox="-260 -230 520 460" aria-hidden="true"><defs>${IRIDEF('he')}</defs><polygon points="${hexPts(0, 0, 254)}" fill="#fff" stroke="url(#he)" stroke-width="5" stroke-linejoin="round"/>${at(mascot(code), 0, 0, 390)}</svg>
+<div><p class="mut">你是</p><h1>${T.n.slice(0, -1)}<b>${T.n.slice(-1)}</b></h1><div class="traits">${T.t.map(x => `<span>${x}</span>`).join('')}</div><h3 style="font-size:21px;margin-bottom:10px">${T.s}</h3><p>${gloss(T.d)}</p><div class="row" style="margin-top:24px"><button class="btn" id="tocard">拿我的限動卡</button></div></div></div>
+<section class="sec"><h2>你的六角<b>指數</b></h2><div class="two">${radar(idx)}<div class="idx">${idx.map(x => `<div><strong>${gloss(x[0])}　${x[1]}</strong><span class="mut">${gloss(x[2])}</span></div>`).join('')}</div></div></section>
 <section class="sec"><h2>你說的，和<b>你做的</b></h2><div class="two"><div class="gap">${ks.map(k => { const a = pos(say[k]), b = pos(act[k]); return `<div><div class="trk"><i style="left:${a}%"></i><i class="do" style="left:${b}%"></i><em style="${end(a)}">你說的</em><em class="do" style="${end(b)}">你做的</em></div><div class="ends"><span>${AX[k][0]}</span><span>${AX[k][1]}</span></div></div>`; }).join('')}</div>
 <div class="talk">${mascot('G')}<p class="say">${Math.abs(gv) < .4 ? '你說的和做的很接近，代表你滿了解自己的。' : `落差最大的是這一項：實際操作時，你比自己說的更<strong>${AX[gk][gv > 0 ? 1 : 0]}</strong>。`}這一年你出手 ${act.trades} 次。遇到大漲或大跌時，你順著行情追了 ${act.chase} 次，反著做 ${act.con} 次。</p></div></div></section>
-<section class="sec"><h2>這一型的<b>組合示例</b></h2><div class="two" style="align-items:start"><div class="al">${ALN.map(([n, w], i) => al[i] || T.al[i] ? `<div><span>${n}</span><u><i style="width:${al[i] / top * 100}%"></i></u><b>${al[i]}%</b><small>${w}${al[i] !== T.al[i] ? `（原本 ${T.al[i]}%）` : ''}</small></div>` : '').join('')}</div>
+<section class="sec"><h2>這一型的<b>組合示例</b></h2><div class="two" style="align-items:start"><div class="al">${ALN.map(([n, w], i) => al[i] || T.al[i] ? `<div><span>${n === '短線練習' ? term('短線', n) : gloss(n)}</span><u><i style="width:${al[i] / top * 100}%"></i></u><b>${al[i]}%</b><small>${w}${al[i] !== T.al[i] ? `（原本 ${T.al[i]}%）` : ''}</small></div>` : '').join('')}</div>
 <div>${why.length ? `<h3>依你的狀態調整</h3><ul style="margin-bottom:20px">${why.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}<h3>開始之前</h3><p style="margin:8px 0 20px">${st.fund >= 2 ? '你的備用金已經超過 3 個月，先維持住，再談投資比例。' : '先另外留下 3 到 6 個月的生活費，再談投資比例。'}剛才的突發帳單，就是留這筆錢的理由。</p><h3>下一步可以試試</h3><p style="margin-top:8px">${code === 'BQI' && !al[4] ? '先用模擬帳戶練習，等目前狀態更穩定，再劃出一小筆「衝浪基金」。' : T.try}</p><p class="small mut" style="margin-top:20px">這是用固定規則算出的教學示例，沒有考慮你的完整財務狀況，不是投資建議。</p></div></div></section>
-<section class="sec star"><h2>和你相似的是${T.who}</h2><p>${T.w}</p><div class="two"><div><h3>相似的地方</h3><p>${T.same}</p></div><div><h3>不一樣的地方</h3><p>${T.diff}</p></div></div></section>
-<section class="sec"><h2>你的強項和<b>盲點</b></h2><div class="two" style="align-items:start"><div><h3>強項</h3><ul>${T.good.map(x => `<li>${x}</li>`).join('')}</ul></div><div><h3>盲點</h3><ul>${T.bad.map(x => `<li>${x}</li>`).join('')}</ul></div></div></section>
+<section class="sec star"><h2>和你相似的是${T.who}</h2><p>${gloss(T.w)}</p><div class="two"><div><h3>相似的地方</h3><p>${gloss(T.same)}</p></div><div><h3>不一樣的地方</h3><p>${gloss(T.diff)}</p></div></div></section>
+<section class="sec"><h2>你的強項和<b>盲點</b></h2><div class="two" style="align-items:start"><div><h3>強項</h3><ul>${T.good.map(x => `<li>${gloss(x)}</li>`).join('')}</ul></div><div><h3>盲點</h3><ul>${T.bad.map(x => `<li>${gloss(x)}</li>`).join('')}</ul></div></div></section>
 <section class="sec"><h2>你的投資<b>夥伴</b></h2><div class="pals">${pal(near, '最接近', `你在「${['風險偏好', '持有時間', '決策方式'][weak]}」上最接近中間，再偏一點就會變成這一型。`)}${pal(opp, '最互補', `三個面向都和你相反。這一型的強項是「${TYPES[opp].good[0]}」，可以和你互相提醒。`)}</div></section>
 <section class="sec"><h2>全部 8 種<b>角色</b></h2><div class="gal">${Object.entries(TYPES).map(([k, t]) => `<div class="${code === k ? 'me' : ''}">${mascot(k)}<h3>${t.n}${code === k ? '（你）' : ''}</h3><p>${t.t.join('、')}</p><p>${t.s}</p></div>`).join('')}</div></section>
+<section class="sec" id="ai"><h2>帶著結果，找你的<b>AI 家教</b></h2><div class="two" style="align-items:start"><div>
+<div class="talk" style="margin-top:0">${mascot('G')}<p class="say">我幫你把測驗紀錄整理好了。貼給你常用的 AI，它會用你剛才的決定，一步一步教你投資。</p></div>
+<div class="pick" role="radiogroup" aria-label="想學什麼">${Object.entries(ASK).map(([k, a], i) => `<label><input type="radio" name="ask" value="${k}" ${i ? '' : 'checked'}><span><strong>${a[0]}</strong><small>${a[1]}</small></span></label>`).join('')}</div>
+${Object.keys(st).length ? '<label class="chk"><input type="checkbox" id="wst" checked>一起附上我填的「目前狀態」</label>' : ''}
+<div class="row" style="margin-top:8px"><button class="btn" id="cp">複製給我的 AI</button><button class="btn alt" id="md">下載 .md 檔</button></div>
+<p class="small" id="aim" role="status" style="min-height:1.7em;margin-top:10px;font-weight:700"></p>
+<p class="ais">開啟：<a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a><a href="https://claude.ai/" target="_blank" rel="noopener">Claude</a></p>
+<p class="small mut">本網站不會傳送這些內容，由你決定要不要貼給 AI。AI 可能說錯，重要的事請再查證。</p></div>
+<div><h3 style="margin-bottom:10px">AI 會看到的內容</h3><pre id="pv" tabindex="0" aria-label="要給 AI 的內容"></pre></div></div></section>
 <section class="sec" id="card"><h2>帶走你的<b>限動卡</b></h2><div class="share"><img id="img" alt="${T.n}限動分享卡"><div><label for="nm">卡片上的名字（可不填）</label><input id="nm" maxlength="10" autocomplete="off" placeholder="最多 10 個字"><div class="row"><button class="btn" id="dl">下載圖片</button><button class="btn alt" id="sh" hidden>分享</button></div><p class="small mut" style="margin:16px 0 0" id="msg" role="status">1080 × 1920，可直接放上限時動態。用手機時也可以長按圖片儲存。</p></div></div></section>
 <div class="row" style="margin-top:56px"><button class="btn alt" id="again">再測一次</button></div>
 <p class="note">本測驗為課堂作品，行情與結果僅供學習和娛樂。知名投資人的比較只談投資風格，和本人無關，也不代表其認可。</p>`, '結果');
@@ -497,6 +549,7 @@ function result() {
     const im = $('#img'); im.onpointermove = e => { const b = im.getBoundingClientRect(); im.style.setProperty('--ry', ((e.clientX - b.left) / b.width - .5) * 18 + 'deg'); im.style.setProperty('--rx', (.5 - (e.clientY - b.top) / b.height) * 12 + 'deg'); };
     im.onpointerleave = () => { im.style.setProperty('--rx', '0deg'); im.style.setProperty('--ry', '0deg'); };
   }
+  tutor();
   let file, timer; $('#nm').value = name;
   const draw = async () => { const c = await card(), b = await new Promise(r => c.toBlob(r, 'image/png')); if (!$('#img')) return; file = new File([b], `投資人格_${T.n}.png`, { type: 'image/png' }); $('#img').src = c.toDataURL('image/png'); $('#sh').hidden = !navigator.canShare?.({ files: [file] }); };
   draw(); $('#nm').oninput = e => { name = e.target.value.trim(); clearTimeout(timer); timer = setTimeout(draw, 250); };
@@ -504,6 +557,72 @@ function result() {
   $('#dl').onclick = async () => { clearTimeout(timer); await draw(); const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; a.click(); $('#msg').textContent = '圖片已開始下載。'; };
   $('#sh').onclick = () => navigator.share({ files: [file], text: `我是${T.n}，你是哪一型投資人？` }).catch(() => {});
   $('#again').onclick = home;
+}
+
+/* ---------- AI 家教 ---------- */
+const ASK = {
+  read: ['解讀我的測驗結果', '從我的操作找出習慣，告訴我先改哪一個', '解讀我的測驗結果。從 12 個月的操作中找出 2 到 3 個習慣，每一個都要指出是哪個月的哪個決定，再告訴我最值得先改的是哪一個。接著從那個習慣教我第一個投資觀念。'],
+  zero: ['從零開始認識投資', '我是新手，想一步一步學', '帶我從零開始認識投資。先用一句話確認我的程度，再列出 5 個適合我的學習主題，依序是現在最需要的到可以晚點學的。從第一個主題開始教，並用我在模擬中的某個決定當例子。'],
+  work: ['我剛出社會，第一步該做什麼', '先理好生活費和備用金，再談投資', '我剛出社會或即將出社會。請教我投資之前要先準備什麼，例如記帳、備用金、負債和保險，並說明先後順序。用我在模擬中遇到突發帳單的經過當例子。最後幫我列出這個月就能做的 3 件小事。']
+};
+function prompt4AI(mode, withSt) {
+  const { code, say, act, idx } = res, T = TYPES[code], s = sim, h = hold(s.sc), P = v => (v > 0 ? '+' : '') + v.toFixed(2), filled = ST.filter(([k]) => st[k] !== undefined);
+  const did = l => l.x > 0 ? `買進 ${fmt(l.x)}` : l.x < 0 ? `賣出 ${fmt(-l.x)}` : '不動';
+  return `# 請當我的投資家教
+
+## 這次的任務
+${ASK[mode][2]}
+
+## 教學規則
+- 使用繁體中文和台灣的用語，把我當成投資新手。
+- 一次只教一個觀念，每次回覆不超過 300 字。專有名詞第一次出現時，用生活例子解釋。
+- 盡量用我下面的實際操作當例子，並說出是第幾個月。不要編造紀錄裡沒有的事。
+- 每次回覆的最後問我一個問題，確認我聽懂了，等我回答再繼續。
+- 不要推薦個股、基金名稱或買賣時機，不要預測行情，也不要保證報酬。
+- 不要問我的姓名、實際收入或帳戶資料。
+- 不確定的事請直接說不確定。提到稅、費用或法規時，提醒我查官方的最新資料。
+
+## 背景
+以下來自一個課堂作品「投資人格測驗」。行情是虛構的，分類是固定規則算出來的，不是正式的心理或理財評估，請當作聊天的起點就好。
+
+## 我的結果
+- 類型：${T.n}（${T.t.join('、')}）
+- 六角指數（1 到 5）：${idx.map(x => `${x[0]} ${x[1]}`).join('、')}
+
+## 我說的和我做的
+數值從 -1 到 +1，0 是中間。
+| 面向 | -1 代表 | +1 代表 | 問卷 | 實際操作 |
+|---|---|---|---|---|
+${Object.keys(AX).map((k, i) => `| ${['風險偏好', '持有時間', '決策方式'][i]} | ${AX[k][0]} | ${AX[k][1]} | ${P(say[k])} | ${P(act[k])} |`).join('\n')}
+
+## 9 題情境的回答
+${QS.map((q, i) => `${i + 1}. ${q[1]} → ${q[2][ans[i]][0]}`).join('\n')}
+
+## 12 個月的模擬操作
+開局有現金 50,000 元、股票 50,000 元。每月薪水 23,000 元、生活費 17,500 元，每次最多買賣 25,000 元。
+| 月 | 決定前看到的上月股價 | 我的決定（元） | 當月股價 | 當月突發事件 | 月底淨資產（元） |
+|---|---|---|---|---|---|
+${s.log.map((l, i) => `| ${i + 1} | ${sgn(i ? SC[s.sc].r[i - 1] : 5)}% | ${did(l)} | ${sgn(l.r * 100)}% | ${l.ev ? `${l.ev.t}，${l.ev.x}` : '無'}${l.sold ? `。現金不足，被迫賣出股票 ${fmt(l.sold)} 元` : ''} | ${fmt(l.net)} |`).join('\n')}
+
+- 薪水減去生活費和突發帳單：${sgn(s.flow)} 元
+- 投資損益：${sgn(pnl(s))} 元
+- 年底淨資產：${fmt(net(s))} 元（如果整年都不動：${fmt(net(h))} 元）
+- 大漲或大跌後，我順著行情操作 ${act.chase} 次，反著操作 ${act.con} 次
+${withSt && filled.length ? `\n## 我目前的狀態\n${filled.map(([k, t, o]) => `- ${t}：${o[st[k]]}`).join('\n')}\n` : ''}
+請直接開始第一次教學。
+`;
+}
+async function copyText(t) {
+  try { await navigator.clipboard.writeText(t); return true; } catch {}
+  const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.append(a); a.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch {} a.remove(); return ok;
+}
+function tutor() {
+  const get = () => prompt4AI(app.querySelector('[name=ask]:checked').value, !!$('#wst')?.checked), msg = t => $('#aim').textContent = t;
+  const draw = () => { $('#pv').textContent = get(); msg(''); };
+  app.querySelectorAll('[name=ask],#wst').forEach(i => i.onchange = draw); draw();
+  $('#cp').onclick = async () => msg(await copyText(get()) ? '已複製。打開你常用的 AI，貼上後送出。' : '瀏覽器擋住了複製。請改用下載，或長按右邊的文字自行複製。');
+  $('#md').onclick = () => { const a = document.createElement('a'), u = URL.createObjectURL(new Blob([get()], { type: 'text/markdown;charset=utf-8' })); a.href = u; a.download = `投資人格_${TYPES[res.code].n}_AI家教.md`; a.click(); setTimeout(() => URL.revokeObjectURL(u), 5000); msg('檔案已開始下載，可以直接上傳給你的 AI。'); };
 }
 
 /* ---------- 限動卡 ---------- */
@@ -546,6 +665,16 @@ async function card() {
   return c;
 }
 $('#logo').innerHTML = mascot('G');
+document.addEventListener('click', e => {
+  const b = e.target.closest('.term'), open = b?.getAttribute('aria-expanded') === 'true';
+  if (e.target.closest('#tip')) return;
+  closeTip(); if (!b || open) return;
+  const t = $('#tip'); t.innerHTML = `${mascot('G')}<div><strong>${b.dataset.t}</strong>${GL[b.dataset.t]}</div>`; t.hidden = false; b.setAttribute('aria-expanded', 'true');
+  const q = b.getClientRects()[0], w = t.offsetWidth, h = t.offsetHeight, below = q.bottom + h + 16 < innerHeight || q.top < h + 16;
+  t.style.left = clamp(q.left + q.width / 2 - w / 2, 16, document.documentElement.clientWidth - w - 16) + scrollX + 'px';
+  t.style.top = (below ? q.bottom + 8 : q.top - h - 8) + scrollY + 'px';
+});
+addEventListener('keydown', e => { if (e.key === 'Escape') closeTip(); });
 $('#brand').onclick = () => {
   if (where === '首頁') return scrollTo({ top: 0, behavior: CALM ? 'auto' : 'smooth' });
   $('#lp').textContent = where === '結果' ? '這次的結果不會保留。想留下來的話，可以先下載限動卡。' : '測驗還沒做完，回首頁後要從頭開始。'; $('#leave').showModal();

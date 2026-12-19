@@ -737,8 +737,8 @@ async function card() {
   const grad = (a, b, d, e, st = IRI) => { const g = x.createLinearGradient(a, b, d, e); st.forEach(([o, k]) => g.addColorStop(o, k)); return g; };
   const t = (s, X, Y, f, col, al = 'left') => { x.font = f + ' ' + F; x.fillStyle = col; x.textAlign = al; x.fillText(s, X, Y); };
   x.fillStyle = grad(0, 0, 1080, 1920, [[0, '#e3e9ff'], [.5, '#fde6f1'], [1, '#ffe9cf']]); x.fillRect(0, 0, 1080, 1920);
-  x.translate(540, 960); x.rotate(-.045); x.translate(-430, -700);
-  const W = 860, H = 1400, r = 50, ny = 1130, nr = 34, tk = new Path2D();
+  x.translate(540, 960); x.rotate(-.045); x.translate(-430, -762);
+  const W = 860, H = 1524, r = 50, ny = 1130, nr = 34, tk = new Path2D();
   tk.moveTo(r, 0); tk.arcTo(W, 0, W, r, r); tk.lineTo(W, ny - nr); tk.arc(W, ny, nr, -Math.PI / 2, Math.PI / 2, true); tk.arcTo(W, H, W - r, H, r); tk.arcTo(0, H, 0, H - r, r); tk.lineTo(0, ny + nr); tk.arc(0, ny, nr, Math.PI / 2, -Math.PI / 2, true); tk.arcTo(0, 0, r, 0, r); tk.closePath();
   x.save(); x.shadowColor = 'rgba(27,35,80,.35)'; x.shadowBlur = 70; x.shadowOffsetY = 36; x.fillStyle = INK; x.fill(tk); x.restore();
   x.lineWidth = 12; x.strokeStyle = grad(0, 0, W, H); x.stroke(tk);
@@ -762,10 +762,10 @@ async function card() {
   idx.forEach((q, i) => { const a = Math.cos(ORDER[i]) * R, b = Math.sin(ORDER[i]) * R; if (Math.abs(b) < 1) { const al = a < 0 ? 'right' : 'left', X = cx + a + Math.sign(a) * 12; t(q[0], X, cy - 4, '700 24px', '#fff', al); t(q[1], X, cy + 28, '800 28px', '#b9a8ff', al); } else { const Y = cy + b + (b < 0 ? -16 : 36), X = cx + a * 1.25 - 10; t(q[0], X, Y, '700 24px', '#fff', 'center'); const w = x.measureText(q[0]).width; t(q[1], X + 6 + w / 2, Y, '800 28px', '#b9a8ff'); } });
   x.setLineDash([14, 12]); x.lineWidth = 4; x.strokeStyle = '#66727e'; x.beginPath(); x.moveTo(56, ny); x.lineTo(W - 56, ny); x.stroke(); x.setLineDash([]);
   const fit = (s, X, Y, max) => { let z = 46; do x.font = `700 ${z}px ${F}`; while (x.measureText(s).width > max && --z > 24); t(s, X, Y, `700 ${z}px`, '#fff'); };
-  t('持卡人', 56, 1196, '400 28px', '#aab3bd'); fit(who, 56, 1254, 350);
-  t('風格相似的投資人', 446, 1196, '400 28px', '#aab3bd'); fit(T.who, 446, 1254, W - 56 - 446);
-  x.fillStyle = '#fff'; for (let i = 0, bx = 600; bx < W - 66; i++) { const w = [3, 7, 4, 10, 3, 5][(i * 5 + code.charCodeAt(i % 3)) % 6]; x.fillRect(bx, 1296, w, 58); bx += w + [4, 6, 9][(i * 7) % 3]; }
-  t('你是哪一型投資人？', 56, 1342, '700 34px', '#e3e7ec');
+  t('持卡人', 56, 1196, '400 28px', '#aab3bd'); fit(who, 56, 1254, W - 112);
+  t('風格相似的投資人', 56, 1320, '400 28px', '#aab3bd'); fit(T.who, 56, 1378, W - 112);
+  x.fillStyle = '#fff'; for (let i = 0, bx = 600; bx < W - 66; i++) { const w = [3, 7, 4, 10, 3, 5][(i * 5 + code.charCodeAt(i % 3)) % 6]; x.fillRect(bx, 1420, w, 58); bx += w + [4, 6, 9][(i * 7) % 3]; }
+  t('你是哪一型投資人？', 56, 1466, '700 34px', '#e3e7ec');
   return c;
 }
 $('#logo').innerHTML = mascot('G');

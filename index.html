@@ -81,7 +81,7 @@ ul{margin:10px 0 0;padding-left:1.2em}li{margin:6px 0}
 @media(max-width:700px){#dots{left:auto;right:0}#dots button{width:24px;height:30px}#dots i{width:8px;height:8px}#dots button.on i{height:22px}#dots span{display:none}.caps{min-height:190px}.caps p{font-size:16px}.track{padding-right:12vw}}
 @media(prefers-reduced-motion:reduce){.story,.parade{height:auto;margin:60px 0}.stage{position:static;height:auto}.caps{display:grid;gap:24px}.caps>div{position:static;opacity:1;transform:none}.track{width:auto;flex-wrap:wrap;justify-content:center;padding:0;transform:none!important}.pc{width:min(240px,42%);transform:none!important}}
 @media(prefers-reduced-motion:no-preference){
-.mas g{transform-box:fill-box}.mb{transform-origin:50% 100%;animation:bob 2.6s ease-in-out var(--d) infinite}.me{transform-origin:50% 50%;animation:blink 4.6s linear var(--d) infinite}.mp{transform-origin:0 100%;animation:prop 2.6s ease-in-out var(--d) infinite}
+.mb,.me,.mp{transform-box:fill-box}.mb{transform-origin:50% 100%;animation:bob 2.6s ease-in-out var(--d) infinite}.me{transform-origin:50% 50%;animation:blink 4.6s linear var(--d) infinite}.mp{transform-origin:0 100%;animation:prop 2.6s ease-in-out var(--d) infinite}
 .kBQI{animation:surf 2.4s ease-in-out var(--d) infinite;transform-box:fill-box;transform-origin:50% 100%}.kSQR .mp{transform-origin:50% 50%;animation-name:punch}
 @keyframes bob{50%{transform:translateY(5px) scale(1.025,.965)}}@keyframes blink{0%,93%,100%{transform:scaleY(1)}96.5%{transform:scaleY(.08)}}@keyframes prop{50%{transform:rotate(-7deg)}}@keyframes surf{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg) translateY(-4px)}}@keyframes punch{50%{transform:scaleX(1.05) translateY(-5px)}}
 .draw{stroke-dasharray:1;animation:d .5s ease-out both}@keyframes d{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
@@ -334,6 +334,9 @@ function homeScroll() {
   const spots = () => [0, top(st), top(st) + Math.max(0, st.offsetHeight - innerHeight) * .62, top(pa), document.documentElement.scrollHeight - innerHeight];
   const mark = () => { const t = spots(); let n = 0; t.forEach((y, i) => { if (scrollY >= y - innerHeight * (i === 2 ? .1 : .45)) n = i; }); bs.forEach((b, i) => { b.classList.toggle('on', i === n); i === n ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); }); };
   bs.forEach((b, i) => b.onclick = () => scrollTo({ top: spots()[i], behavior: CALM ? 'auto' : 'smooth' }));
+  const goto = i => scrollTo({ top: CALM ? top(pcs[i]) - 40 : top(pa) + (pa.offsetHeight - innerHeight) * i / 7, behavior: CALM ? 'auto' : 'smooth' });
+  $('#gal').onclick = () => bs[3].click();
+  $('.hive').onclick = e => { const a = e.target.closest('a'); if (a) goto(Math.max(0, Object.keys(TYPES).indexOf(a.dataset.k))); };
   onScroll = mark; mark();
   if (CALM) { rg.setAttribute('transform', 'translate(975 72)'); $('#rb1').setAttribute('opacity', 1); return; }
   rp.style.strokeDasharray = len;
@@ -353,7 +356,7 @@ function homeScroll() {
 function home() {
   const R = 100, dx = 158, dy = 183, pos = [[-2, 0], [-1, -.5], [-1, .5], [0, -1], [0, 1], [1, -.5], [1, .5], [2, 0]];
   let ci = 0;
-  const cell = (k, [c, r]) => `<a style="--i:${k === 'G' ? 0 : ++ci}"><polygon points="${hexPts(c * dx, r * dy + 9, R)}" fill="#1b2350" opacity=".07"/><polygon class="hp" points="${hexPts(c * dx, r * dy, R)}" fill="${k === 'G' ? '#e9edff' : '#fff'}" stroke="url(#hi)" stroke-width="4" stroke-linejoin="round"/>${at(mascot(k), c * dx, r * dy, 138)}</a>`;
+  const cell = (k, [c, r]) => `<a data-k="${k}" style="--i:${k === 'G' ? 0 : ++ci}"><polygon points="${hexPts(c * dx, r * dy + 9, R)}" fill="#1b2350" opacity=".07"/><polygon class="hp" points="${hexPts(c * dx, r * dy, R)}" fill="${k === 'G' ? '#e9edff' : '#fff'}" stroke="url(#hi)" stroke-width="4" stroke-linejoin="round"/>${at(mascot(k), c * dx, r * dy, 138)}</a>`;
   show(`<nav id="dots" aria-label="首頁段落">${DOTS.map(t => `<button aria-label="${t}"><i></i><span>${t}</span></button>`).join('')}</nav><div class="home"><div><h1>你是哪一型<br><b>投資人</b></h1><p>先勾選目前的狀態，回答 9 個情境，再管理一年的薪水、帳單和股票。小六會從你的回答和實際操作，找出最像你的投資角色。</p>
 <div class="row"><button class="btn" id="go">開始測驗</button><button class="btn alt" id="gal">看 8 種角色</button></div><p class="small mut" style="margin:18px 0 0">約 5 分鐘，不需要投資經驗，也不會問個資</p><span class="hint"><svg viewBox="0 0 22 26" fill="none" stroke="#1a44ee" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3V22M3 14L11 22L19 14"/></svg>往下滑，跟小六走一趟</span></div>
 <svg class="hive" viewBox="-420 -290 840 580" role="img" aria-label="八種投資角色圍繞著帶領者小六"><defs>${IRIDEF('hi')}</defs>${Object.keys(TYPES).map((k, i) => cell(k, pos[i])).join('')}${cell('G', [0, 0])}</svg></div>
@@ -362,8 +365,7 @@ function home() {
 <section class="parade"><div class="stage"><h2>哪一個角色<b>最像你</b></h2><div class="mask"><div class="track">${Object.entries(TYPES).map(([k, T], i) => `<div class="pc"><svg viewBox="-260 -235 520 470"><defs>${IRIDEF('p' + i)}</defs><polygon points="${hexPts(0, 0, 252)}" fill="#fff" stroke="url(#p${i})" stroke-width="5" stroke-linejoin="round"/>${at(mascot(k), 0, 0, 380)}</svg><h3>${T.n}</h3><p class="mut">${T.t.join('、')}</p><p>${T.s}</p></div>`).join('')}</div></div></div></section>
 <section class="end">${mascot('G')}<div><h2>準備好<b>認識自己</b>了嗎</h2><div class="steps"><div><strong>9</strong><span>個生活情境，說說你會怎麼選</span></div><div><strong>12</strong><span>個月的行情和帳單，看你實際怎麼做</span></div><div><strong>1</strong><span>張專屬限動卡，帶走你的投資角色</span></div></div><button class="btn" id="go2">開始測驗</button></div></section>`, '首頁');
   homeScroll();
-  $('#go').onclick = $('#go2').onclick = () => { ans = []; res = null; status(); }; $('#gal').onclick = gallery;
-  $('.hive').onclick = e => e.target.closest('a') && gallery();
+  $('#go').onclick = $('#go2').onclick = () => { ans = []; res = null; status(); };
 }
 function status() {
   show(`<div class="quiz"><div class="guide"><p class="say">嗨，我是小六。先讓我了解你現在的狀況，不想回答的可以空著。</p>${mascot('G')}</div>
@@ -471,8 +473,9 @@ function result() {
 <section class="sec star"><h2>和你相似的是${T.who}</h2><p>${T.w}</p><div class="two"><div><h3>相似的地方</h3><p>${T.same}</p></div><div><h3>不一樣的地方</h3><p>${T.diff}</p></div></div></section>
 <section class="sec"><h2>你的強項和<b>盲點</b></h2><div class="two" style="align-items:start"><div><h3>強項</h3><ul>${T.good.map(x => `<li>${x}</li>`).join('')}</ul></div><div><h3>盲點</h3><ul>${T.bad.map(x => `<li>${x}</li>`).join('')}</ul></div></div></section>
 <section class="sec"><h2>你的投資<b>夥伴</b></h2><div class="pals">${pal(near, '最接近', `你在「${['風險偏好', '持有時間', '決策方式'][weak]}」上最接近中間，再偏一點就會變成這一型。`)}${pal(opp, '最互補', `三個面向都和你相反。這一型的強項是「${TYPES[opp].good[0]}」，可以和你互相提醒。`)}</div></section>
+<section class="sec"><h2>全部 8 種<b>角色</b></h2><div class="gal">${Object.entries(TYPES).map(([k, t]) => `<div class="${code === k ? 'me' : ''}">${mascot(k)}<h3>${t.n}${code === k ? '（你）' : ''}</h3><p>${t.t.join('、')}</p><p>${t.s}</p></div>`).join('')}</div></section>
 <section class="sec" id="card"><h2>帶走你的<b>限動卡</b></h2><div class="share"><img id="img" alt="${T.n}限動分享卡"><div><label for="nm">卡片上的名字（可不填）</label><input id="nm" maxlength="10" autocomplete="off" placeholder="最多 10 個字"><div class="row"><button class="btn" id="dl">下載圖片</button><button class="btn alt" id="sh" hidden>分享</button></div><p class="small mut" style="margin:16px 0 0" id="msg" role="status">1080 × 1920，可直接放上限時動態。用手機時也可以長按圖片儲存。</p></div></div></section>
-<div class="row" style="margin-top:56px"><button class="btn alt" id="again">再測一次</button><button class="btn alt" id="gal">看 8 種角色</button></div>
+<div class="row" style="margin-top:56px"><button class="btn alt" id="again">再測一次</button></div>
 <p class="note">本測驗為課堂作品，行情與結果僅供學習和娛樂。知名投資人的比較只談投資風格，和本人無關，也不代表其認可。</p>`, T.n);
   if (!CALM) {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
@@ -486,11 +489,7 @@ function result() {
   $('#tocard').onclick = () => $('#card').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
   $('#dl').onclick = async () => { clearTimeout(timer); await draw(); const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; a.click(); $('#msg').textContent = '圖片已開始下載。'; };
   $('#sh').onclick = () => navigator.share({ files: [file], text: `我是${T.n}，你是哪一型投資人？` }).catch(() => {});
-  $('#again').onclick = home; $('#gal').onclick = gallery;
-}
-function gallery() {
-  show(`<h2>8 種投資<b>角色</b></h2><div class="gal">${Object.entries(TYPES).map(([k, T]) => `<div class="${res?.code === k ? 'me' : ''}">${mascot(k)}<h3>${T.n}${res?.code === k ? '（你）' : ''}</h3><p>${T.t.join('、')}</p><p>${T.s}</p></div>`).join('')}</div><button class="btn" id="b">${res ? '回我的結果' : '開始測驗'}</button>`, '角色圖鑑');
-  $('#b').onclick = () => { if (res) result(); else { ans = []; status(); } };
+  $('#again').onclick = home;
 }
 
 /* ---------- 限動卡 ---------- */

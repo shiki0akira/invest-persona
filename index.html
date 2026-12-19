@@ -50,8 +50,13 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0;font-weight:700;margin-bot
 dl{margin:0;display:grid;grid-template-columns:auto auto;gap:8px 12px}dt{color:var(--mut);font-size:15px}dd{margin:0;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
 .net{font-size:34px;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums;margin-bottom:14px}.mix{display:flex;height:14px;border-radius:7px;overflow:hidden;background:#dfe3ee;margin:14px 0 4px}.mix i{background:var(--blue)}
 .sim{grid-template-rows:1fr auto}.sim>:first-child{grid-row:1/3}.acts{display:grid;gap:10px}.acts .btn{padding:10px 20px;min-height:54px;line-height:1.3;display:flex;justify-content:space-between;align-items:center}.acts .btn:only-child{justify-content:center}.acts span{display:block;font-size:13px;font-weight:400}
+.bill{display:flex;gap:14px;align-items:center}.bill .ic{width:46px;height:46px;flex:none}.bill.good{color:var(--ink);background:linear-gradient(#fff4cf,#fff4cf) padding-box,linear-gradient(120deg,#ffd25e,#ffb52e) border-box}
+.size{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#e4e6ec;border-radius:10px;padding:4px}.size label{position:relative;cursor:pointer}.size input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.acts .size span{font-size:14px;font-weight:700;text-align:center;padding:8px 2px;border-radius:7px;color:var(--mut);white-space:nowrap}.acts .size input:checked+span{background:#fff;color:var(--blue);box-shadow:0 2px 6px #1b235022}.size input:focus-visible+span{outline:3px solid var(--blue)}
+.evt{position:fixed;inset:0;z-index:20;display:grid;place-items:center;cursor:pointer;overflow:hidden;background:#1c253080}.evt.good{background:#fff3c9cc}.ec{width:min(360px,calc(100vw - 56px));padding:26px 24px 22px;border-radius:24px;text-align:center;border:4px solid transparent}.ec .ic{width:128px;height:128px;margin:14px auto 8px}.ec em{display:inline-block;font-style:normal;font-weight:900;padding:4px 18px;border-radius:20px}.ec h3{font-size:22px}.ec .amt{font-size:42px;font-weight:900;line-height:1.25;font-variant-numeric:tabular-nums}
+.good .ec{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(120deg,#ffe08a,#ffb52e,#ffe08a) border-box;box-shadow:0 24px 70px #c98a0055}.good .ec em{background:#ffc94a;color:#4a3000}.good .amt{color:#b46a00}.bad .ec{background:linear-gradient(#1c2530,#1c2530) padding-box,linear-gradient(120deg,#8f7bff,#ff8fb8) border-box;color:#fff;box-shadow:0 24px 70px #0009}.bad .ec em{background:#ffb3dc;color:#3a1028}.bad .amt{color:#ffb3dc}
+.evt>i{position:absolute;top:-40px;width:var(--w);height:var(--w);border-radius:50%;background:#ffc94a;border:3px solid #e79a12}
 .up{color:var(--up)}.down{color:var(--down)}
-.two.yr{align-items:start;margin-top:28px}.rcpt{background:linear-gradient(#fff,#fff) padding-box,var(--iri) border-box;border:2px solid transparent;border-radius:14px;padding:8px 24px;box-shadow:0 10px 30px #1b23500f}.rcpt div{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:11px 0}.rcpt div+div{border-top:1px solid #ececf0}.rcpt small{display:block;font-size:13px;color:var(--mut)}.rcpt strong{flex:none;font-size:18px;white-space:nowrap;font-variant-numeric:tabular-nums}.rcpt .sum{border-top:2px dashed #b5b8c1;font-weight:700;padding:14px 0}.rcpt .sum small{font-weight:400}.rcpt .sum strong{font-size:26px;color:var(--blue)}
+.two.yr{align-items:start;margin-top:28px}.rcpt{background:linear-gradient(#fff,#fff) padding-box,var(--iri) border-box;border:2px solid transparent;border-radius:14px;padding:8px 24px;box-shadow:0 10px 30px #1b23500f}.rcpt div{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:7px 0}.rcpt div+div{border-top:1px solid #ececf0}.rcpt small{font-size:13px;color:var(--mut);margin-left:10px;font-weight:400}.rcpt strong{flex:none;font-size:18px;white-space:nowrap;font-variant-numeric:tabular-nums}.rcpt .plus{color:#b46a00}.rcpt .sum{border-top:2px dashed #b5b8c1;font-weight:700;padding:14px 0}.rcpt .sum small{display:block;margin:0}.rcpt .sum strong{font-size:26px;color:var(--blue)}
 .wf{display:grid;gap:16px;margin:14px 0 24px}.wf div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 14px}.wf u{grid-column:1/3;grid-row:2;height:20px;text-decoration:none;background:#e4e6ec;border-radius:5px;overflow:hidden}.wf u i{display:block;height:100%;border-radius:5px}.wf strong{font-variant-numeric:tabular-nums}
 .sec{scroll-margin-top:36px;margin-top:clamp(52px,7vw,84px)}.sec>h2{margin-bottom:24px}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}.hero>svg{width:100%;height:auto;max-height:560px}
@@ -72,7 +77,7 @@ ul{margin:10px 0 0;padding-left:1.2em}li{margin:6px 0}
 .quiz{gap:22px;align-content:start}.guide{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:center}.guide svg{order:-1;width:84px}.hero>svg{max-height:380px}}
 @media(max-width:700px){#slide{padding:76px 26px 40px}#brand{position:absolute;left:16px;top:10px;width:auto;grid-template-columns:auto auto;align-items:center;gap:6px}#brand svg{width:38px;height:38px}
 #steps{position:absolute;left:auto;right:22px;top:24px;transform:none;grid-auto-flow:column;gap:8px;align-items:center}#steps li{gap:0 6px;height:24px}#steps li+li:before{display:none}#steps li:not(.on){grid-template-columns:12px}#steps li:not(.on) span{display:none}#steps .on{grid-template-columns:12px auto auto}#steps em{position:static;font-size:14px}
-.panel{padding:14px}#chart{height:200px}.net{font-size:28px;margin-bottom:8px}.rcpt{padding:6px 18px}.al{gap:22px}.al div{grid-template-columns:minmax(0,1fr) 3em;gap:6px 14px}.al u{grid-column:1/3;grid-row:2}.al small{grid-column:1/3;margin-top:0}.acts{gap:8px}.talk{grid-template-columns:56px minmax(0,1fr)}.talk svg{width:56px;height:56px}.pal{grid-template-columns:96px minmax(0,1fr)}.pal svg{width:96px}}
+.panel{padding:14px}#chart{height:200px}.net{font-size:28px;margin-bottom:8px}.rcpt{padding:6px 18px}.rcpt small{display:block;margin:0}.size{grid-column:1/-1}.al{gap:22px}.al div{grid-template-columns:minmax(0,1fr) 3em;gap:6px 14px}.al u{grid-column:1/3;grid-row:2}.al small{grid-column:1/3;margin-top:0}.acts{gap:8px}.talk{grid-template-columns:56px minmax(0,1fr)}.talk svg{width:56px;height:56px}.pal{grid-template-columns:96px minmax(0,1fr)}.pal svg{width:96px}}
 
 #dots{position:fixed;z-index:5;left:34px;top:50%;transform:translateY(-50%);display:grid}#dots button{position:relative;width:44px;height:34px;padding:0;border:0;background:none;display:grid;place-items:center}
 #dots i{width:10px;height:10px;border-radius:5px;background:#bfc1c9;transition:height .25s,background .25s}#dots button:hover i{background:var(--ink)}#dots button.on i,#dots button.on:hover i{height:28px;background:var(--blue)}
@@ -99,7 +104,11 @@ ul{margin:10px 0 0;padding-left:1.2em}li{margin:6px 0}
 .q1{animation:rise .45s cubic-bezier(.2,.8,.2,1) both}.opts button{animation:rise .45s cubic-bezier(.2,.8,.2,1) calc(var(--i)*60ms + 80ms) backwards}@keyframes rise{from{opacity:0;transform:translateY(22px)}}
 .opts button.sel{transform:scale(1.02);transition:transform .15s}.guide .mas,.boom .mas{animation:hop .6s cubic-bezier(.3,0,.4,1)}@keyframes hop{30%{transform:translateY(-22px) rotate(-5deg)}60%{transform:translateY(0)}78%{transform:translateY(-7px)}}
 .say{animation:say .35s cubic-bezier(.2,1.5,.4,1) both;transform-origin:20% 100%}@keyframes say{from{opacity:0;transform:scale(.9)}}
-.crash .mas{animation:shake .5s linear}.bill{animation:drop .55s cubic-bezier(.2,1.5,.4,1) both,shake .4s .5s linear}@keyframes drop{from{opacity:0;transform:translateY(-30px) rotate(-2deg)}}@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.crash .mas{animation:shake .5s linear}.bill{animation:drop .55s cubic-bezier(.2,1.5,.4,1) both}
+.evt{animation:fade .2s both}.evt.out{opacity:0;transition:opacity .2s}@keyframes fade{from{opacity:0}}
+.good .ec{animation:gin .75s cubic-bezier(.2,1.5,.4,1) both}@keyframes gin{from{transform:translateY(70vh) rotate(-14deg) scale(.5)}}.good .ec .ic{animation:hop 1s .5s cubic-bezier(.3,0,.4,1) 2}
+.bad .ec{animation:bin .42s cubic-bezier(.6,0,.9,.6) both,quake .5s .42s linear}@keyframes bin{from{transform:translateY(-80vh) rotate(9deg) scale(1.25)}}@keyframes quake{15%,55%{transform:translate(-11px,5px) rotate(-1.6deg)}35%,75%{transform:translate(11px,-4px) rotate(1.6deg)}}.bad .ec .ic{animation:shake .45s .9s linear 2}
+.evt>i{animation:coin 1.5s var(--t) cubic-bezier(.4,0,.8,1) both}@keyframes coin{to{transform:translateY(calc(100vh + 80px)) rotateY(720deg)}}@keyframes drop{from{opacity:0;transform:translateY(-30px) rotate(-2deg)}}@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
 .wf u i{transform-origin:0 50%;animation:grow .6s cubic-bezier(.2,.8,.2,1) calc(var(--i)*350ms + 150ms) both}@keyframes grow{from{transform:scaleX(0)}}
 .conf i{animation:conf 1.9s cubic-bezier(.1,.7,.5,1) both}@keyframes conf{0%{opacity:1;transform:translate(0,0)}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
 .hero>svg{animation:big .7s cubic-bezier(.2,1.4,.4,1) both}@keyframes big{from{transform:scale(.4) rotate(-12deg)}}
@@ -244,12 +253,21 @@ const QS = [
 
 // 虛構行情（每月漲跌 %）＋生活事件
 const SC = [
-  { r: [4, 6, -3, -14, -9, 2, 8, 11, -2, 3, -6, 7], e: { 3: 'fix', 8: 'stop' } },
-  { r: [3, 9, 12, 8, -5, -16, -7, 4, -1, 2, 6, 5], e: { 4: 'fix', 9: 'stop' } },
-  { r: [-4, 2, -8, -12, 5, 13, 9, -3, 1, -10, 6, 8], e: { 2: 'fix', 7: 'stop' } }
+  { r: [4, 6, -3, -14, -9, 2, 8, 11, -2, 3, -6, 7], e: { 0: 'side', 3: 'fix', 5: 'lot', 6: 'phone', 8: 'stop', 10: 'bonus' } },
+  { r: [3, 9, 12, 8, -5, -16, -7, 4, -1, 2, 6, 5], e: { 1: 'lot', 2: 'phone', 4: 'fix', 6: 'side', 9: 'stop', 10: 'bonus' } },
+  { r: [-4, 2, -8, -12, 5, 13, 9, -3, 1, -10, 6, 8], e: { 2: 'fix', 3: 'side', 5: 'phone', 7: 'stop', 9: 'lot', 10: 'bonus' } }
 ];
 const PRE = [94, 97, 95, 100], START = 100000, STEP = 25000, PAY = 23000, LIVE = 17500;
-const EV = { fix: { cost: 47700, pay: PAY, t: '熱水器和冷氣一起壞了', x: '維修費 47,700 元' }, stop: { cost: 22000, pay: 0, t: '公司臨時停薪一個月', x: '沒有薪水，還要付醫療費 22,000 元' } };
+// 生活事件：v 是額外收支，pay 是當月薪水，n 和 r 用在年度帳單。三種行情的事件相同，只有月份不同
+const EV = {
+  side: { good: 1, v: 15000, pay: PAY, t: '接到一個週末案子', x: '多賺 15,000 元', n: '週末案子', r: '額外收入' },
+  lot: { good: 1, v: 4000, pay: PAY, t: '統一發票中獎', x: '獎金 4,000 元', n: '發票中獎', r: '意外之財' },
+  bonus: { good: 1, v: 23000, pay: PAY, t: '年終獎金入帳', x: '多領一個月薪水，23,000 元', n: '年終獎金', r: '多一個月薪水' },
+  fix: { v: -47700, pay: PAY, t: '熱水器和冷氣一起壞了', x: '維修費 47,700 元', n: '維修費', r: '熱水器和冷氣' },
+  stop: { v: -22000, pay: 0, t: '生病住院，公司也停薪', x: '這個月沒有薪水，還要付醫療費 22,000 元', n: '醫療費', r: '同月停薪' },
+  phone: { v: -12000, pay: PAY, t: '手機摔壞了', x: '換新手機 12,000 元', n: '換手機', r: '摔壞了' }
+};
+const SIZES = [['小額', 10000], ['一般', STEP], ['全部', Infinity]];
 const NEWS = {
   crash: ['外資連日賣超，市場一片恐慌', '討論區：「這次不一樣，快逃」', '財經節目整晚都在談崩盤'],
   drop: ['市場回檔，專家看法分歧', '有朋友說他已經先賣了', '利率消息讓股市轉弱'],
@@ -258,7 +276,7 @@ const NEWS = {
   boom: ['股市大漲，連計程車司機都在聊股票', '朋友曬出獲利截圖', '新聞標題：「現在不買會後悔」']
 };
 
-// 目前狀態：只影響組合示例和提醒，不影響 8 型分類，也不會儲存或傳送
+// 目前狀態：只影響組合示例和提醒，不影響 8 型分類，只暫存在分頁，不會傳送
 const ST = [
   ['age', '年齡區間', ['24 歲以下', '25 到 34 歲', '35 到 49 歲', '50 到 64 歲', '65 歲以上']],
   ['exp', '投資經驗', ['還沒開始', '一年以內', '一到五年', '五年以上']],
@@ -322,13 +340,13 @@ function adjust(al, st) {
 const clamp = (v, a = -1, b = 1) => Math.min(b, Math.max(a, v));
 const fmt = n => (Math.round(n) < 0 ? '－' : '') + Math.abs(Math.round(n)).toLocaleString('en-US');
 const sgn = n => (Math.round(n) > 0 ? '＋' : '') + fmt(n);
-const newSim = sc => ({ sc, m: 0, price: [100], cash: START / 2, stock: START / 2, flow: 0, acts: [], log: [], exp: [], buf: [], forced: 0, last: null });
-function step(s, act) {              // act：1 買進、0 不動、-1 賣出
-  const x = act > 0 ? Math.min(STEP, Math.max(0, s.cash)) : act < 0 ? -Math.min(STEP, s.stock) : 0;
+const newSim = sc => ({ sc, m: 0, price: [100], cash: START / 2, stock: START / 2, flow: 0, acts: [], log: [], exp: [], buf: [], forced: 0, last: null, size: 1 });
+function step(s, act, size = STEP) { // act：1 買進、0 不動、-1 賣出；size 是每次金額上限
+  const x = act > 0 ? Math.min(size, Math.max(0, s.cash)) : act < 0 ? -Math.min(size, s.stock) : 0;
   s.cash -= x; s.stock += x; s.acts.push(act); s.exp.push(s.stock / (s.stock + s.cash));
   const r = SC[s.sc].r[s.m] / 100, ev = EV[SC[s.sc].e[s.m]];
   s.stock *= 1 + r; s.price.push(s.price.at(-1) * (1 + r));
-  const f = (ev ? ev.pay - ev.cost : PAY) - LIVE; s.cash += f; s.flow += f;
+  const f = (ev ? ev.pay + ev.v : PAY) - LIVE; s.cash += f; s.flow += f;
   let sold = 0;
   if (s.cash < 0) { sold = Math.min(s.stock, -s.cash); s.stock -= sold; s.cash += sold; s.forced++; }
   s.buf.push(s.cash / LIVE); s.last = { ev, sold, r }; s.log.push({ x, r, ev, sold, net: s.cash + s.stock }); s.m++;
@@ -339,10 +357,10 @@ function hold(sc) { const s = newSim(sc); while (s.m < 12) step(s, 0); return s;
 const avg = a => a.reduce((x, y) => x + y, 0) / a.length;
 function simScore(s) {
   const trades = s.acts.filter(Boolean).length;
-  let con = 0, chase = 0, big = 0, still = 0;
+  let con = 0, chase = 0, big = 0, still = 0, turn = 0, lean = 0;   // 一次 25,000 元算 1，小額算 0.4，大額最多 1.6
   // 上個月漲跌達 5% 時：順著行情＝追，反著做＝逆勢
-  s.acts.forEach((a, i) => { const r = i ? SC[s.sc].r[i - 1] : 5; if (Math.abs(r) < 5) return; big++; const k = a * Math.sign(r); if (k > 0) chase++; else if (k < 0) con++; else still++; });
-  return { risk: clamp((avg(s.exp) - avg(hold(s.sc).exp)) * 3.2), time: clamp(1 - trades / 5), mind: clamp((con - chase + still * .35) / big), trades, con, chase, big };
+  s.acts.forEach((a, i) => { const r = i ? SC[s.sc].r[i - 1] : 5, g = a ? clamp(Math.abs(s.log[i].x) / STEP, .4, 1.6) : 0; turn += g; if (Math.abs(r) < 5) return; big++; const k = a * Math.sign(r); lean -= k * g; if (k > 0) chase++; else if (k < 0) con++; else still++; });
+  return { risk: clamp((avg(s.exp) - avg(hold(s.sc).exp)) * 3.2), time: clamp(1 - turn / 5), mind: clamp((lean + still * .35) / big), trades, con, chase, big, lean };
 }
 function evaluate(ans, s) {          // 問卷 60%、模擬操作 40%；買賣看不出背後的理由，所以決策方式改為 80%、20%
   const say = { risk: 0, time: 0, mind: 0 }; QS.forEach((q, i) => say[q[0]] += q[2][ans[i]][1] / 6);
@@ -353,7 +371,7 @@ function evaluate(ans, s) {          // 問卷 60%、模擬操作 40%；買賣�
   const buf = avg(s.buf);
   const idx = [
     ['膽量', five(fin.risk), '願意承擔多少波動'], ['耐心', five(fin.time), '能持有多久、少進出'], ['冷靜', five(fin.mind), '靠理由做決定，不被情緒帶走'],
-    ['逆勢', five((act.con - act.chase) / act.big * 1.4), '大跌敢買、大漲敢賣'], ['言行一致', Math.round(clamp(5 - gap * 3.2, 1, 5)), '問卷回答和模擬操作有多接近'],
+    ['逆勢', five(act.lean / act.big * 1.4), '大跌敢買、大漲敢賣'], ['言行一致', Math.round(clamp(5 - gap * 3.2, 1, 5)), '問卷回答和模擬操作有多接近'],
     ['備用金', Math.round(clamp(1 + buf * 1.6 - s.forced, 1, 5)), `12 個月平均留有 ${buf.toFixed(1)} 個月生活費`]
   ];
   return { say, act, fin, code, idx };
@@ -390,10 +408,20 @@ function restore(k) {
   } finally { popping = false; }
   scrollTo(0, 0);
 }
+// 重新整理後接回原畫面：進度只暫存在這個分頁，關掉分頁就清除，不會傳送
+const save = () => { try { sessionStorage.setItem('ipq', JSON.stringify({ ans, st, sim, name, y: Math.round(scrollY) })); } catch {} };
+function load() {
+  let v = null; try { v = JSON.parse(sessionStorage.getItem('ipq')); } catch {}
+  if (!v || !history.state) return 0;
+  ans = v.ans || []; st = v.st || {}; name = v.name || ''; sim = v.sim || null;
+  if (sim) [sim.last, ...sim.log].forEach(l => { if (l?.ev) l.ev = Object.values(EV).find(e => e.t === l.ev.t); });
+  return v.y || 0;
+}
 function show(html, tab, keep) {
   onScroll = null;
-  app.innerHTML = html; setSteps(tab); closeTip();
+  document.querySelector('.evt')?.remove(); app.innerHTML = html; setSteps(tab); closeTip();
   if (!popping && history.state.k !== order(tab)) history.pushState({ k: order(tab) }, '');
+  save();
   if (!keep) { scrollTo(0, 0); const h = app.querySelector('h1,h2'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
 }
 const CALM = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -448,7 +476,7 @@ function home() {
 function status() {
   show(`<div class="quiz"><div class="guide"><p class="say">嗨，我是小六。先讓我了解你現在的狀況，不想回答的可以空著。</p>${mascot('G')}</div>
 <div class="q1"><h2>你目前的<b>狀態</b></h2><div class="sts">${ST.map(([k, t, o]) => `<fieldset><legend>${gloss(t)}</legend><div class="chips">${o.map((x, j) => `<label><input type="radio" name="${k}" value="${j}" ${st[k] === j ? 'checked' : ''}><span>${x}</span></label>`).join('')}</div></fieldset>`).join('')}</div>
-<p class="small mut" style="margin:28px 0 20px">這些回答只用來調整組合示例和 AI 家教的內容，不影響你的類型。網站不會儲存或傳送，關掉網頁就會消失。</p>
+<p class="small mut" style="margin:28px 0 20px">這些回答只用來調整組合示例和 AI 家教的內容，不影響你的類型。回答只暫存在這個分頁，不會傳送出去，關掉分頁就會清除。</p>
 <div class="row"><button class="btn" id="go">開始 9 個情境</button><button class="link" id="back">回首頁</button></div></div></div>`, '目前狀態');
   app.querySelectorAll('.sts input').forEach(i => { i.onchange = () => st[i.name] = +i.value; i.onclick = () => { if (i.dataset.on) { i.checked = false; delete st[i.name]; } app.querySelectorAll(`[name=${i.name}]`).forEach(o => o.checked ? o.dataset.on = 1 : delete o.dataset.on); }; if (i.checked) i.dataset.on = 1; });
   $('#go').onclick = () => quiz(0); $('#back').onclick = () => goBack(0);
@@ -467,7 +495,7 @@ ${termsIn(q + o.map(x => x[0]).join()).length ? `<p class="ask">看不懂可以�
 function brief() {
   show(`<div class="quiz"><div class="guide"><p class="say">說完了，接下來看你怎麼做。</p>${mascot('G')}</div><div><h2>第二階段：過完<b>這一年</b></h2>
 <div class="panel" style="margin:24px 0"><dl><dt>開局現金</dt><dd>50,000 元</dd><dt>開局股票</dt><dd>50,000 元</dd><dt>每月薪水</dt><dd>＋23,000 元</dd><dt>每月生活費</dt><dd>－17,500 元</dd></dl></div>
-<p>每個月看完行情，決定買進、不動或賣出，每次最多 25,000 元。這一年還會有突發帳單，<strong>現金不夠時，系統會直接賣掉你的股票來付。</strong></p>
+<p>每個月看完行情，決定買進、不動或賣出，每次可以選小額、一般或全部。這一年會有好消息，也會有突發帳單，<strong>現金不夠時，系統會直接賣掉你的股票來付。</strong></p>
 <p class="small mut" style="margin:12px 0 24px">每個人的起點都相同，和剛才填的狀態無關。行情為虛構，不計手續費和稅。紅色代表上漲，綠色代表下跌。</p><div class="row"><button class="btn" id="go">${!sim ? '開始第 1 個月' : sim.m < 12 ? `繼續第 ${sim.m + 1} 個月` : '繼續看結算'}</button><button class="link" id="back">回上一題</button></div></div></div>`, '準備');
   $('#go').onclick = () => { if (!sim) { sim = newSim(Math.floor(Math.random() * SC.length)); sim.news = {}; } month(); };
   $('#back').onclick = () => goBack(10);
@@ -490,18 +518,38 @@ function count(el, a, b) {
   if (CALM) return; const t0 = performance.now();
   const f = t => { const k = Math.min(1, (t - t0) / 500); el.textContent = fmt(a + (b - a) * (1 - (1 - k) ** 3)); if (k < 1 && el.isConnected) requestAnimationFrame(f); }; requestAnimationFrame(f);
 }
+// 事件圖示（100 × 100）
+const ICON = {
+  side: '<rect x="14" y="34" width="72" height="50" rx="9" fill="#1a44ee"/><path d="M37 34V24h26v10" fill="none" stroke="#1c2530" stroke-width="7" stroke-linejoin="round"/><path d="M14 56h72" stroke="#fff" stroke-width="5"/><rect x="43" y="49" width="14" height="14" rx="3" fill="#ffc94a"/>',
+  lot: '<path d="M20 12h60v74l-10-8-10 8-10-8-10 8-10-8-10 8z" fill="#fff" stroke="#1c2530" stroke-width="5" stroke-linejoin="round"/><path d="M32 30h36M32 42h22" stroke="#b5b8c1" stroke-width="5" stroke-linecap="round"/><path d="M50 49l4 7 8 1-6 6 2 8-8-4-8 4 2-8-6-6 8-1z" fill="#ffb52e"/>',
+  bonus: '<rect x="18" y="20" width="64" height="66" rx="8" fill="#e5484d"/><path d="M18 30l32 24 32-24" fill="none" stroke="#b92f3a" stroke-width="5" stroke-linejoin="round"/><circle cx="50" cy="56" r="15" fill="#ffc94a"/><path d="M50 47v18M44 52h12M44 59h12" stroke="#8a5a00" stroke-width="4" stroke-linecap="round"/>',
+  fix: '<rect x="10" y="20" width="80" height="36" rx="9" fill="#dfe6ff"/><path d="M20 45h60" stroke="#1a44ee" stroke-width="5" stroke-linecap="round"/><circle cx="78" cy="31" r="4" fill="#ff6b6b"/><path d="M54 14L43 35l13 5-9 20" fill="none" stroke="#ffb52e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M28 66q-7 10 0 14 7-4 0-14M70 66q-7 10 0 14 7-4 0-14" fill="#6ea8ff"/>',
+  stop: '<rect x="14" y="22" width="72" height="62" rx="12" fill="#fff"/><path d="M36 22v-9h28v9" fill="none" stroke="#b5b8c1" stroke-width="7" stroke-linejoin="round"/><path d="M50 36v34M33 53h34" stroke="#ff6b6b" stroke-width="13"/>',
+  phone: '<rect x="27" y="9" width="46" height="82" rx="10" fill="#8f9bb5"/><rect x="33" y="19" width="34" height="58" rx="3" fill="#e9edff"/><path d="M41 19l8 18-9 9 14 10-5 21M49 37l18-7M54 56l13 6" fill="none" stroke="#1c2530" stroke-width="3.5" stroke-linejoin="round"/>'
+};
+const icon = k => `<svg class="ic" viewBox="0 0 100 100" aria-hidden="true">${ICON[k]}</svg>`;
+// 事件進場：點一下或按任意鍵可以跳過；同樣內容會留在走勢圖下方
+function popEvent(ev) {
+  if (CALM) return;
+  const v = document.createElement('div'), k = Object.keys(EV).find(q => EV[q] === ev), out = () => { if (!v.isConnected || v.classList.contains('out')) return; v.classList.add('out'); setTimeout(() => v.remove(), 220); removeEventListener('keydown', out); };
+  v.className = 'evt ' + (ev.good ? 'good' : 'bad'); v.setAttribute('aria-hidden', 'true');
+  v.innerHTML = `${ev.good ? Array.from({ length: 22 }, (_, i) => `<i style="left:${(i * 37 + 9) % 100}%;--w:${14 + i * 7 % 18}px;--t:${(i * 53 % 70) / 100}s"></i>`).join('') : ''}<div class="ec"><em>${ev.good ? '好消息' : '突發帳單'}</em>${icon(k)}<h3>${ev.t}</h3><p class="amt">${sgn(ev.v)}</p><p>${ev.pay ? '' : '這個月也沒有薪水'}</p></div>`;
+  document.body.append(v); v.onclick = out; setTimeout(() => addEventListener('keydown', out), 300); setTimeout(out, 2600);
+}
 function month() {
   const s = sim, m = s.m, r = m ? SC[s.sc].r[m - 1] : 5, key = r <= -8 ? 'crash' : r < -2 ? 'drop' : r <= 2 ? 'flat' : r < 8 ? 'rise' : 'boom';
-  const cnt = s.shown === m ? s.news[key] : s.news[key] = (s.news[key] ?? -1) + 1, head = NEWS[key][cnt % 3], L = s.last, done = m === 12, w = Math.round(s.stock / net(s) * 100);
+  const cnt = s.shown === m ? s.news[key] : s.news[key] = (s.news[key] ?? -1) + 1, head = NEWS[key][cnt % 3], L = s.last, done = m === 12, w = Math.round(s.stock / net(s) * 100), fresh = s.shown !== m;
   s.shown = m;
-  const bill = L?.ev ? `<div class="bill" role="status"><strong>突發帳單：${L.ev.t}</strong><br>${L.ev.x}。${L.sold ? `現金不夠，系統賣掉 ${fmt(L.sold)} 元股票來付。` : '你的現金剛好派上用場。'}</div>` : L?.sold ? `<div class="bill" role="status">現金不夠付生活費，系統賣掉 ${fmt(L.sold)} 元股票。</div>` : '';
+  const bill = L?.ev ? `<div class="bill ${L.ev.good ? 'good' : ''}" role="status">${icon(Object.keys(EV).find(k => EV[k] === L.ev))}<div><strong>${L.ev.good ? '好消息' : '突發帳單'}：${L.ev.t}</strong><br>${L.ev.x}。${L.ev.good ? '' : L.sold ? `現金不夠，系統賣掉 ${fmt(L.sold)} 元股票來付。` : '你的現金剛好派上用場。'}</div></div>` : L?.sold ? `<div class="bill" role="status">現金不夠付生活費，系統賣掉 ${fmt(L.sold)} 元股票。</div>` : '';
   show(`<div class="simtop"><h2>${done ? '一年<b>結束了</b>' : `第 ${m + 1} 個月，<b>你決定</b>`}</h2><p class="months">上個月股價 <span class="${r >= 0 ? 'up' : 'down'}">${sgn(r)}%</span></p></div>
 <div class="sim"><div class="panel"><svg id="chart" role="img" aria-label="股價走勢，目前 ${s.price.at(-1).toFixed(0)}，開局 100"></svg><div class="talk ${key}">${mascot('G')}<p class="say">${gloss(head)}。${done ? '來看看這一年的結果。' : '你打算？'}</p></div>${bill}</div>
 <div class="panel"><p class="mut small">目前${term('淨資產')}</p><p class="net">${fmt(net(s))}</p><dl><dt>${term('股票')}</dt><dd>${fmt(s.stock)}</dd><dt>現金</dt><dd>${fmt(s.cash)}</dd><dt>${term('備用金', '現金可撐')}</dt><dd>${(s.cash / LIVE).toFixed(1)} 個月</dd></dl>
 <div class="mix" aria-hidden="true"><i style="width:${w}%"></i></div><p class="small mut">股票占 ${w}%</p></div>
-${done ? '<div class="acts"><button class="btn" id="go">看年度帳單</button></div>' : `<div class="acts"><button class="btn alt" data-a="-1" ${s.stock < 1 ? 'disabled' : ''}>賣出<span>${fmt(Math.min(STEP, s.stock))} 元</span></button><button class="btn alt" data-a="0">不動<span>維持現況</span></button><button class="btn alt" data-a="1" ${s.cash < 1 ? 'disabled' : ''}>買進<span>${fmt(Math.min(STEP, s.cash))} 元</span></button></div>`}</div>`, done ? '結算' : `第 ${m + 1} / 12 月`, m > 0);
+${done ? '<div class="acts"><button class="btn" id="go">看年度帳單</button></div>' : `<div class="acts"><div class="size" role="radiogroup" aria-label="每次買賣的金額">${SIZES.map(([a, v], i) => `<label><input type="radio" name="size" value="${i}" ${s.size === i ? 'checked' : ''}><span>${a}${v < Infinity ? ` ${v / 1e4} 萬` : ''}</span></label>`).join('')}</div><button class="btn alt" data-a="-1" ${s.stock < 1 ? 'disabled' : ''}>賣出<span>${fmt(Math.min(SIZES[s.size][1], s.stock))} 元</span></button><button class="btn alt" data-a="0">不動<span>維持現況</span></button><button class="btn alt" data-a="1" ${s.cash < 1 ? 'disabled' : ''}>買進<span>${fmt(Math.min(SIZES[s.size][1], s.cash))} 元</span></button></div>`}</div>`, done ? '結算' : `第 ${m + 1} / 12 月`, m > 0);
   chart(s); if (m) count($('.net'), s.prev, net(s)); s.prev = net(s);
-  if (done) $('#go').onclick = ledger; else app.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { const a = +b.dataset.a; step(s, a); month(); app.querySelector(`[data-a="${a}"]:not(:disabled)`)?.focus({ preventScroll: true }); });
+  app.querySelectorAll('[name=size]').forEach(i => i.onchange = () => { s.size = +i.value; const v = SIZES[s.size][1]; $('[data-a="-1"] span').textContent = fmt(Math.min(v, s.stock)) + ' 元'; $('[data-a="1"] span').textContent = fmt(Math.min(v, s.cash)) + ' 元'; });
+  if (fresh && L?.ev) popEvent(L.ev);
+  if (done) $('#go').onclick = ledger; else app.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { const a = +b.dataset.a; step(s, a, SIZES[s.size][1]); month(); app.querySelector(`[data-a="${a}"]:not(:disabled)`)?.focus({ preventScroll: true }); });
 }
 function ledger() {
   const s = sim, h = net(hold(s.sc)), N = net(s), P = pnl(s), d = N - h, idle = s.acts.every(a => !a);
@@ -511,7 +559,7 @@ function ledger() {
   const line = (a, note, v, c = '') => `<div><span>${a}<small>${note}</small></span><strong class="${c}">${v}</strong></div>`;
   const rows = [line('年初的錢', '現金 50,000 ＋ 股票 50,000', fmt(START)),
     line('薪水', `23,000 × ${paid} 個月${paid < 12 ? '（停薪 1 個月）' : ''}`, sgn(PAY * paid)), line('生活費', '17,500 × 12 個月', sgn(-LIVE * 12)),
-    ...evs.map(([e, m]) => line(e.pay ? '維修費' : '醫療費', `第 ${m} 個月，${e.pay ? '熱水器和冷氣壞了' : '剛好遇到停薪'}`, sgn(-e.cost))),
+    ...evs.map(([e, m]) => line(e.n, `第 ${m} 個月，${e.r}`, sgn(e.v), e.good ? 'plus' : '')),
     line(P >= 0 ? '投資賺的' : '投資賠的', '股票漲跌的結果', sgn(P), P >= 0 ? 'up' : 'down')];
   const max = Math.max(START, N, h), bar = (a, v, c, i) => `<div style="--i:${i}"><span>${a}</span><u><i style="width:${v / max * 100}%;background:${c}"></i></u><strong>${fmt(v)}</strong></div>`;
   show(`<h2>${t}</h2><div class="two yr"><div class="rcpt">${rows.join('')}<div class="sum"><span>${term('淨資產', '年底的錢')}<small>現金 ${fmt(s.cash)} ＋ 股票 ${fmt(s.stock)}</small></span><strong>${fmt(N)}</strong></div></div>
@@ -537,8 +585,10 @@ const ORDER = [4, 5, 0, 1, 2, 3].map(i => i * Math.PI / 3);  // 平頂六角：�
 function radar(idx) {
   const pt = (i, r) => [Math.cos(ORDER[i]) * r, Math.sin(ORDER[i]) * r], poly = f => idx.map((x, i) => pt(i, f(x)).map(v => v.toFixed(1)).join(',')).join(' ');
   return `<svg class="radar" viewBox="-250 -178 500 356" role="img" aria-label="${idx.map(x => x[0] + x[1]).join('、')}"><defs>${IRIDEF('ri')}<linearGradient id="rb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4b74ff"/><stop offset="1" stop-color="#1a44ee"/></linearGradient></defs>
-<polygon points="${poly(() => 130)}" fill="#fff" stroke="url(#ri)" stroke-width="5" stroke-linejoin="round"/>${[1, 2, 3, 4].map(n => `<polygon points="${poly(() => n * 26)}" fill="none" stroke="#dfe1e8"/>`).join('')}
-<g class="shape"><polygon points="${poly(x => x[1] * 26)}" fill="url(#rb)" fill-opacity=".82" stroke="#1a44ee" stroke-width="3" stroke-linejoin="round"/>${idx.map((x, i) => { const [a, b] = pt(i, x[1] * 26); return `<circle cx="${a}" cy="${b}" r="6" fill="#fff" stroke="#1a44ee" stroke-width="3"/>`; }).join('')}</g>
+<polygon points="${poly(() => 130)}" fill="#fff" stroke="url(#ri)" stroke-width="5" stroke-linejoin="round"/>
+<g class="shape"><polygon points="${poly(x => x[1] * 26)}" fill="url(#rb)" fill-opacity=".38"/></g>
+<g fill="none" stroke="#56659f" stroke-opacity=".5" stroke-width="1.3">${[1, 2, 3, 4].map(n => `<polygon points="${poly(() => n * 26)}"/>`).join('')}${idx.map((_, i) => `<path d="M0 0L${pt(i, 130).map(v => v.toFixed(1)).join(' ')}"/>`).join('')}</g>
+<g class="shape"><polygon points="${poly(x => x[1] * 26)}" fill="none" stroke="#1a44ee" stroke-width="3.5" stroke-linejoin="round"/>${idx.map((x, i) => { const [a, b] = pt(i, x[1] * 26); return `<circle cx="${a}" cy="${b}" r="6" fill="#fff" stroke="#1a44ee" stroke-width="3"/>`; }).join('')}</g>
 ${idx.map((x, i) => { const [p, q] = pt(i, 130), side = Math.abs(q) < 1, e = Math.sign(p), tx = side ? p + e * 14 : p, ty = side ? -4 : q + (q < 0 ? -18 : 32);
     return `<text x="${tx}" y="${ty}" font-size="18" font-weight="700" fill="#222" text-anchor="${side ? (e < 0 ? 'end' : 'start') : 'middle'}">${x[0]}<tspan ${side ? `x="${tx}" dy="26"` : 'dx="7"'} font-size="23" font-weight="800" fill="#1a44ee">${x[1]}</tspan></text>`; }).join('')}</svg>`;
 }
@@ -631,12 +681,12 @@ ${Object.keys(AX).map((k, i) => `| ${['風險偏好', '持有時間', '決策方
 ${QS.map((q, i) => `${i + 1}. ${q[1]} → ${q[2][ans[i]][0]}`).join('\n')}
 
 ## 12 個月的模擬操作
-開局有現金 50,000 元、股票 50,000 元。每月薪水 23,000 元、生活費 17,500 元，每次最多買賣 25,000 元。
+開局有現金 50,000 元、股票 50,000 元。每月薪水 23,000 元、生活費 17,500 元。每次買賣可以選 10,000 元、25,000 元或全部。
 | 月 | 決定前看到的上月股價 | 我的決定（元） | 當月股價 | 當月突發事件 | 月底淨資產（元） |
 |---|---|---|---|---|---|
 ${s.log.map((l, i) => `| ${i + 1} | ${sgn(i ? SC[s.sc].r[i - 1] : 5)}% | ${did(l)} | ${sgn(l.r * 100)}% | ${l.ev ? `${l.ev.t}，${l.ev.x}` : '無'}${l.sold ? `。現金不足，被迫賣出股票 ${fmt(l.sold)} 元` : ''} | ${fmt(l.net)} |`).join('\n')}
 
-- 薪水減去生活費和突發帳單：${sgn(s.flow)} 元
+- 薪水減去生活費，再加減突發事件：${sgn(s.flow)} 元
 - 投資損益：${sgn(pnl(s))} 元
 - 年底淨資產：${fmt(net(s))} 元（如果整年都不動：${fmt(net(h))} 元）
 - 大漲或大跌後，我順著行情操作 ${act.chase} 次，反著操作 ${act.con} 次
@@ -687,8 +737,9 @@ async function card() {
   x.font = '400 30px ' + F; let ln = '', y = 980; for (const ch of T.s) { if (x.measureText(ln + ch).width > 330 && !'，。、'.includes(ch)) { t(ln, 56, y, '400 30px', '#e3e7ec'); ln = ch; y += 46; } else ln += ch; } t(ln, 56, y, '400 30px', '#e3e7ec');
   // 六角指數
   const cx = 628, cy = 930, R = 106, hex = f => { x.beginPath(); idx.forEach((q, i) => { const k = f(q); x.lineTo(cx + Math.cos(ORDER[i]) * k, cy + Math.sin(ORDER[i]) * k); }); x.closePath(); };
-  x.lineWidth = 2; x.strokeStyle = '#46535f'; [1, 2, 3, 4].forEach(n => { hex(() => n * R / 5); x.stroke(); });
-  hex(q => q[1] * R / 5); x.fillStyle = 'rgba(92,131,255,.85)'; x.fill(); hex(() => R); x.lineWidth = 5; x.strokeStyle = grad(cx - R, cy - R, cx + R, cy + R); x.stroke();
+  hex(q => q[1] * R / 5); x.fillStyle = 'rgba(92,131,255,.55)'; x.fill();
+  x.lineWidth = 1.5; x.strokeStyle = 'rgba(255,255,255,.34)'; [1, 2, 3, 4].forEach(n => { hex(() => n * R / 5); x.stroke(); }); ORDER.forEach(o => { x.beginPath(); x.moveTo(cx, cy); x.lineTo(cx + Math.cos(o) * R, cy + Math.sin(o) * R); x.stroke(); });
+  hex(q => q[1] * R / 5); x.lineWidth = 4; x.lineJoin = 'round'; x.strokeStyle = '#8fa9ff'; x.stroke(); hex(() => R); x.lineWidth = 5; x.strokeStyle = grad(cx - R, cy - R, cx + R, cy + R); x.stroke();
   idx.forEach((q, i) => { const a = Math.cos(ORDER[i]) * R, b = Math.sin(ORDER[i]) * R; if (Math.abs(b) < 1) { const al = a < 0 ? 'right' : 'left', X = cx + a + Math.sign(a) * 12; t(q[0], X, cy - 4, '700 24px', '#fff', al); t(q[1], X, cy + 28, '800 28px', '#b9a8ff', al); } else { const Y = cy + b + (b < 0 ? -16 : 36), X = cx + a * 1.25 - 10; t(q[0], X, Y, '700 24px', '#fff', 'center'); const w = x.measureText(q[0]).width; t(q[1], X + 6 + w / 2, Y, '800 28px', '#b9a8ff'); } });
   x.setLineDash([14, 12]); x.lineWidth = 4; x.strokeStyle = '#66727e'; x.beginPath(); x.moveTo(56, ny); x.lineTo(W - 56, ny); x.stroke(); x.setLineDash([]);
   const fit = (s, X, Y, max) => { let z = 46; do x.font = `700 ${z}px ${F}`; while (x.measureText(s).width > max && --z > 24); t(s, X, Y, `700 ${z}px`, '#fff'); };
@@ -715,7 +766,8 @@ $('#brand').onclick = () => {
 };
 $('#stay').onclick = () => $('#leave').close();
 $('#exit').onclick = () => { $('#leave').close(); goBack(0); };
-history.scrollRestoration = 'manual'; history.replaceState({ k: 0 }, '');
+history.scrollRestoration = 'manual';
 addEventListener('popstate', e => restore(e.state?.k ?? 0));
-home();
+addEventListener('pagehide', save);
+{ const y = load(); restore(history.state?.k ?? 0); scrollTo(0, y); }
 </script></body></html>
